@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blinkit: Repeat-Order Case Study | Khushal Ohlyan</title>
+<meta name="description" content="Self-directed product case on Blinkit, built on Eternal's shareholder letters: five quarters of reported data show customers grew 78% while orders per customer stayed flat. Includes options, a PRD excerpt, metrics, and an offline experiment on public transaction data that failed its pre-set bar.">
+<link rel="icon" href="data:,">
+<style>
+  :root { --bg: #f8fafc; --card: #fff; --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --accent: #4338ca; --accent-soft: #eef2ff; --ok: #047857; --ok-soft: #ecfdf5; --warn: #b45309; --warn-soft: #fffbeb; --bad: #be123c; --bad-soft: #fff1f2; --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  a { color: var(--accent); }
+  h1, h2, h3, h4 { color: var(--ink); line-height: 1.25; margin: 0; }
+  header { position: fixed; inset: 0 0 auto; z-index: 10; background: rgba(255,255,255,.92); backdrop-filter: blur(6px); border-bottom: 1px solid var(--line); }
+  .nav { max-width: 1000px; margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .nav .name { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 17px; }
+  .nav nav { display: flex; flex-wrap: wrap; gap: 18px; font-size: 14px; font-weight: 500; }
+  .nav nav a { color: var(--text); text-decoration: none; } .nav nav a:hover { color: var(--ink); }
+  .cta { display: inline-block; background: var(--ink); color: #fff !important; text-decoration: none; padding: 7px 14px; border-radius: 8px; font-size: 13px; font-weight: 600; }
+  main { max-width: 1000px; margin: 0 auto; padding: 0 20px; }
+  .back { display: inline-block; font-size: 14px; font-weight: 500; margin: 96px 0 20px; }
+  .hero { padding: 0 0 44px; }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); margin: 0 0 10px; }
+  .hero h1 { font-size: clamp(28px, 4.6vw, 40px); letter-spacing: -.01em; margin-bottom: 14px; max-width: 820px; }
+  .lede { font-size: 18px; margin: 0 0 26px; max-width: 720px; }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; }
+  .facts li { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; font-size: 13px; }
+  .facts li span { display: block; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin-bottom: 3px; }
+  .facts li strong { color: var(--ink); font-size: 15px; }
+  section { padding: 44px 0; border-top: 1px solid var(--line); }
+  section > h2 { font-size: 24px; margin-bottom: 8px; }
+  section > h2::after { content: ''; display: block; width: 56px; height: 3px; background: var(--ink); margin-top: 8px; border-radius: 2px; }
+  section > .intro { color: var(--muted); font-size: 16px; margin: 12px 0 24px; max-width: 720px; }
+  h3.sub { font-size: 18px; margin: 30px 0 10px; }
+  p { max-width: 720px; }
+  .grid2 { display: grid; grid-template-columns: 1fr; gap: 14px; } .grid3 { display: grid; grid-template-columns: 1fr; gap: 14px; }
+  @media (min-width: 760px) { .grid2 { grid-template-columns: 1fr 1fr; } .grid3 { grid-template-columns: 1fr 1fr 1fr; } }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; }
+  .card h3 { font-size: 17px; margin-bottom: 6px; }
+  .card p, .card li { font-size: 14px; }
+  .card ul { margin: 6px 0 0; padding-left: 18px; } .card li { margin: 4px 0; }
+  .card ul.clean { list-style: none; padding-left: 0; }
+  .big { font-size: 34px; font-weight: 800; color: var(--ink); line-height: 1.1; }
+  .callout { border-radius: 12px; padding: 16px 18px; font-size: 14px; max-width: none; margin: 20px 0; }
+  .callout strong { color: var(--ink); }
+  .callout.warn { background: var(--warn-soft); border: 1px solid #fde68a; color: #78350f; }
+  .callout.dark { background: var(--ink); color: #cbd5e1; border: 0; } .callout.dark h3 { color: #fff; font-size: 17px; margin-bottom: 6px; }
+  .callout.dark .big { color: #fff; }
+  blockquote { margin: 12px 0; padding: 10px 16px; border-left: 3px solid var(--accent); background: var(--accent-soft); border-radius: 0 10px 10px 0; font-size: 14px; max-width: 760px; }
+  blockquote cite { display: block; font-size: 12px; color: var(--muted); font-style: normal; margin-top: 4px; }
+  .tablewrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; background: var(--card); margin: 16px 0; }
+  @media (max-width: 760px) { .tablewrap table { min-width: 640px; } }
+  @media (max-width: 620px) { .nav nav { display: none; } }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; }
+  th { background: #f1f5f9; color: var(--ink); font-weight: 600; white-space: nowrap; }
+  th, td { padding: 9px 12px; border-top: 1px solid var(--line); vertical-align: top; }
+  thead th { border-top: 0; }
+  td.num, th.num { font-family: var(--mono); font-size: 13px; white-space: nowrap; text-align: right; }
+  tr.derived td { background: #f8fafc; color: #4338ca; }
+  tr.hl td { background: var(--accent-soft); }
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+  .tag.met { background: var(--ok-soft); color: var(--ok); } .tag.not { background: var(--bad-soft); color: var(--bad); } .tag.info { background: var(--accent-soft); color: var(--accent); } .tag.hold { background: var(--warn-soft); color: var(--warn); }
+  .mono { font-family: var(--mono); font-size: 13px; }
+  code { font-family: var(--mono); font-size: 12.5px; background: #0f172a; color: #e2e8f0; border-radius: 10px; padding: 14px 16px; overflow-x: auto; display: block; white-space: pre; line-height: 1.55; max-width: none; }
+  code .c { color: #94a3b8; }
+  .stories { display: grid; gap: 12px; }
+  .story { background: #f8fafc; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
+  .story .id { display: inline-block; font-size: 11px; font-weight: 700; background: var(--accent-soft); color: var(--accent); padding: 2px 8px; border-radius: 6px; margin-right: 6px; }
+  .story p { font-size: 14px; font-weight: 600; color: var(--ink); margin: 8px 0; }
+  .story ul { margin: 0; padding-left: 20px; font-size: 13px; } .story li { margin: 4px 0; }
+  footer { background: var(--ink); color: #fff; padding: 48px 20px 36px; margin-top: 24px; }
+  footer .inner { max-width: 1000px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  footer h2 { color: #fff; font-size: 22px; margin-bottom: 4px; } footer p { color: #94a3b8; font-size: 14px; margin: 0; }
+  footer address { font-style: normal; display: flex; flex-wrap: wrap; gap: 16px; font-size: 14px; }
+  footer address a { color: #e2e8f0; text-decoration: none; } footer address a:hover { color: #fff; }
+  .copyright { max-width: 1000px; margin: 32px auto 0; color: #64748b; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="nav">
+    <a class="name" href="index.html">Khushal Ohlyan</a>
+    <nav aria-label="Page sections">
+      <a href="#evidence">Evidence</a><a href="#framing">Problem</a><a href="#options">Options</a><a href="#prd">PRD</a><a href="#metrics">Metrics</a><a href="#experiment">Test design</a><a href="#experiment-run">Experiment</a><a href="#reflection">Reflection</a>
+    </nav>
+    <a class="cta" href="#sources">Sources</a>
+  </div>
+</header>
+
+<main>
+  <a class="back" href="index.html#work">← Back to portfolio</a>
+
+  <section class="hero" style="border-top:0;padding-top:0" aria-labelledby="h-h">
+    <p class="eyebrow">Self-directed product case · Built on Eternal's shareholder letters · Not shipped</p>
+    <h1 id="h-h">Blinkit: growth came from more customers, not more orders per customer</h1>
+    <p class="lede">Blinkit's own reported numbers for five quarters show monthly customers up 78% and orders per customer flat at about 3.6 a month. This case frames that as a repeat-order problem, compares four options, and specifies, sizes, and designs a test for one. I then ran an offline test of the idea on public transaction data. It failed its bar, and the result is on this page.</p>
+    <ul class="facts">
+      <li><span>Product</span><strong>Blinkit, the quick-commerce arm of Eternal Limited</strong></li>
+      <li><span>Source</span><strong>Q1 and Q2 FY27 shareholders' letters</strong></li>
+      <li><span>Evidence</span><strong>Five quarters of reported operating metrics</strong></li>
+      <li><span>Output</span><strong>Problem framing · options · PRD · metrics · one offline experiment</strong></li>
+    </ul>
+  </section>
+
+  <section id="status">
+    <h2>Where this case stands</h2>
+    <div class="callout warn">
+      <p><strong>Stated plainly.</strong> This is not shipped work and I have no access to Blinkit's internal data. Every Blinkit figure is from Eternal's <a href="https://b.zmtcdn.com/investor-relations/Eternal_Limited_Shareholders_Letter_Q2FY27_Results.pdf" target="_blank" rel="noopener noreferrer">Q2 FY27 shareholders' letter</a> dated 21 October 2026 (and its Annexure A), with page references. Figures marked <em>derived</em> are my arithmetic on those reported numbers. The feature, its numbers, and its scoring are my proposals, not Blinkit's.</p>
+    </div>
+    <p>Blinkit sells groceries and household goods from its own neighbourhood stores, delivered in minutes. It began moving from a marketplace model to owning and selling inventory itself in the quarter ended 30 June 2025, which is why its reported revenue jumped: revenue now includes the value of goods sold, not only commission.</p>
+  </section>
+
+  <section id="evidence">
+    <h2>The evidence: five reported quarters</h2>
+    <p class="intro">All rows except the last three are reported in Annexure A (pages 12 to 13). The derived rows are mine.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Metric</th><th class="num">Q2 FY26</th><th class="num">Q3 FY26</th><th class="num">Q4 FY26</th><th class="num">Q1 FY27</th><th class="num">Q2 FY27</th></tr></thead>
+        <tbody>
+          <tr><td>Net order value (₹ crore)</td><td class="num">11,679</td><td class="num">13,300</td><td class="num">14,386</td><td class="num">17,132</td><td class="num">20,940</td></tr>
+          <tr><td>Orders (million)</td><td class="num">222.7</td><td class="num">243.3</td><td class="num">273.9</td><td class="num">331.0</td><td class="num">398.9</td></tr>
+          <tr><td>Average monthly transacting customers (million)</td><td class="num">20.8</td><td class="num">23.6</td><td class="num">27.2</td><td class="num">31.8</td><td class="num">37.0</td></tr>
+          <tr><td>Net average order value (₹)</td><td class="num">524</td><td class="num">547</td><td class="num">525</td><td class="num">518</td><td class="num">525</td></tr>
+          <tr><td>Contribution margin (% of net order value)</td><td class="num">4.6%</td><td class="num">5.5%</td><td class="num">5.4%</td><td class="num">5.3%</td><td class="num">5.3%</td></tr>
+          <tr><td>Adjusted EBITDA margin (% of net order value)</td><td class="num">−1.3%</td><td class="num">0.0%</td><td class="num">0.3%</td><td class="num">0.6%</td><td class="num">0.9%</td></tr>
+          <tr><td>Stores at quarter end</td><td class="num">1,816</td><td class="num">2,027</td><td class="num">2,243</td><td class="num">2,443</td><td class="num">2,751</td></tr>
+          <tr class="derived"><td><em>Derived:</em> orders per customer per month (orders ÷ 3 ÷ customers)</td><td class="num">3.57</td><td class="num">3.44</td><td class="num">3.36</td><td class="num">3.47</td><td class="num">3.59</td></tr>
+          <tr class="derived"><td><em>Derived:</em> net order value per customer per month (₹)</td><td class="num">1,872</td><td class="num">1,879</td><td class="num">1,763</td><td class="num">1,796</td><td class="num">1,886</td></tr>
+          <tr class="derived"><td><em>Derived:</em> contribution per order (₹)</td><td class="num">24</td><td class="num">30</td><td class="num">29</td><td class="num">27</td><td class="num">28</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3">
+      <div class="card"><p class="big">+78% customers, +0.7% frequency</p><p>From Q2 FY26 to Q2 FY27, customers grew 78% and orders grew 79%. Orders per customer moved from 3.57 to 3.59. Nearly all growth came from new customers.</p></div>
+      <div class="card"><p class="big">₹1,880 a month, flat</p><p>Net order value per customer has stayed between ₹1,760 and ₹1,890 for five quarters, because both order size (about ₹525) and frequency were flat.</p></div>
+      <div class="card"><p class="big">₹28 contribution per order</p><p>Contribution margin improved from 4.6% to 5.3% of order value and adjusted EBITDA margin from −1.3% to 0.9%. Profit improved through cost and scale, not through customers buying more.</p></div>
+    </div>
+    <p style="margin-top:16px">The same table read year on year only would hide this: Q2 FY27 net order value grew 79% and orders grew 79%, which looks like healthy growth and is. The flat frequency only shows when orders are divided by customers across quarters.</p>
+  </section>
+
+  <section id="framing">
+    <h2>Problem framing: the repeat-order gap</h2>
+    <p class="intro">Eternal's own letter points at the lever. Three statements from the Q2 FY27 letter define the problem and the constraints.</p>
+    <blockquote>“Also, reordered carts are in low single digits on Zomato, as well as on Blinkit – so it’s barely a threat to our overall business.”<br>“Having said that, repeat orders or restocking is indeed a type of shopping that is tedious for customers. … We believe that agentic-style interfaces built within Zomato and Blinkit apps will be able to cater to these customer needs.”<cite>Q2 FY27 letter, page 4</cite></blockquote>
+    <blockquote>“Each of our stores has a finite capacity to serve. A customer who shows up only for a deep discount uses the same capacity as one who orders every week across categories.”<br>“So, for now, we focus on acquiring and retaining customers who order often, buy across categories, and are profitable to serve.”<cite>Q2 FY27 letter, page 7</cite></blockquote>
+    <blockquote>“Assortment expansion is one of our highest priorities, because it is the biggest driver of how often customers come back and how much of their wallet share they bring to us.”<cite>Q2 FY27 letter, page 7. Delhi NCR assortment grew from about 80,000 SKUs in Q4 FY26 to about 100,000.</cite></blockquote>
+    <div class="grid2">
+      <div class="card">
+        <h3>Job to be done</h3>
+        <p>“When the things I buy every week or two start running out, I want to reorder my usual basket in one step, so that I do not rebuild it from a catalogue of 100,000 items.”</p>
+      </div>
+      <div class="card">
+        <h3>Problem statement</h3>
+        <p>A customer orders about 3.6 times a month, one order every 8 to 9 days, and that number has not moved while the customer base doubled in size. Increase orders per existing regular customer without discounting, and without adding orders at hours when stores are already full.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="options">
+    <h2>Options considered</h2>
+    <p class="intro">RICE here is a structure for assumptions, not a measurement. Reach is my guess at the share of the 37 million monthly customers each option could apply to; impact, confidence and effort are my estimates. No internal data sits behind them.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Option</th><th class="num">Reach (%)</th><th class="num">Impact</th><th class="num">Confidence</th><th class="num">Effort</th><th class="num">RICE</th><th>Decision</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. Smart restock basket</strong>: the app proposes “your usual” basket from purchase history; one tap to confirm and edit</td><td class="num">60</td><td class="num">3</td><td class="num">4</td><td class="num">3</td><td class="num">240</td><td><span class="tag met">Build first</span></td></tr>
+          <tr><td><strong>B. Restock reminder only</strong>: notification when a usual item is likely to run out</td><td class="num">40</td><td class="num">1</td><td class="num">3</td><td class="num">1</td><td class="num">120</td><td><span class="tag info">Ship as the trigger for A</span></td></tr>
+          <tr><td><strong>C. Scheduled recurring basket</strong>: subscribe to a basket delivered on a set cadence</td><td class="num">10</td><td class="num">3</td><td class="num">2</td><td class="num">5</td><td class="num">12</td><td><span class="tag hold">Defer</span></td></tr>
+          <tr><td><strong>D. Conversational restock</strong>: tell the app what you need in plain language</td><td class="num">5</td><td class="num">3</td><td class="num">2</td><td class="num">5</td><td class="num">6</td><td><span class="tag hold">Defer until an eval exists</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <h3>Why A first, with B as its trigger</h3>
+        <ul>
+          <li>The evidence needed to build it already exists: a customer's own order history.</li>
+          <li>A basket nobody sees is not a feature. The reminder is the cheap way to test whether the moment is right before building prediction.</li>
+          <li>It adds orders from people who already order often, which is the customer the letter says Blinkit wants.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Why C and D wait</h3>
+        <ul>
+          <li>Scheduled baskets assume stable consumption. Groceries do not work that way: items run out at different times, and substitutions are frequent.</li>
+          <li>A conversational assistant can suggest an item the store does not have or a price that does not exist. It should not launch before there is a test set that scores “did it propose the right basket”, the same eval-first rule as in my Sarvam case.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="callout warn"><p><strong>Not in scope, and larger than all of these:</strong> assortment expansion. The letter calls it the biggest driver of how often customers come back. It is the company's lever and continues regardless; this case covers what a product feature can add on top.</p></div>
+  </section>
+
+  <section id="prd">
+    <h2>PRD excerpt: Restock basket</h2>
+    <p class="intro">Every threshold below is a proposed starting value. Blinkit's operating data would replace them.</p>
+    <div class="grid2">
+      <div class="card">
+        <h3>Goals</h3>
+        <ul>
+          <li>Lift orders per monthly transacting customer for existing regular customers.</li>
+          <li>Make the usual basket a one-tap order that is still fully editable.</li>
+          <li>Spread added orders across the day instead of peak hours.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Non-goals (v1)</h3>
+        <ul>
+          <li>Discounts tied to restock orders.</li>
+          <li>Free-text or conversational ordering.</li>
+          <li>Scheduled or subscription delivery.</li>
+          <li>Any generative model in the order path.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="stories" style="margin-top:14px">
+      <div class="story">
+        <span class="id">US-01</span><strong>Restock basket</strong>
+        <p>As a regular customer, I want the app to show my usual items with the quantities I last bought, so that I can order again in one tap.</p>
+        <ul>
+          <li>An item qualifies after it appears in 3 orders within 60 days.</li>
+          <li>Basket shows at most 15 items, each pre-filled with the last quantity bought, each removable.</li>
+          <li>Every item shows today's price; items that went up since the last order are marked.</li>
+          <li>Out-of-stock items are excluded, and never silently replaced; a substitute is offered only on tap.</li>
+        </ul>
+      </div>
+      <div class="story">
+        <span class="id">US-02</span><strong>Restock reminder</strong>
+        <p>As a regular customer, I want a nudge only when a usual item is probably running out, so that I am not interrupted on other days.</p>
+        <ul>
+          <li>Reminder is sent at the customer's median past order hour for the item's typical reorder interval.</li>
+          <li>At most 2 restock reminders a week, and none within 48 hours of a paid order.</li>
+          <li>Reminders pause if the customer's nearest store is above its busy threshold.</li>
+          <li>One-tap mute for restock reminders that persists across sessions.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 class="sub">Edge cases and failure states</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Scenario</th><th>Risk</th><th>Requirement</th></tr></thead>
+        <tbody>
+          <tr><td>Usual item is out of stock</td><td>Basket silently differs from what the customer expects</td><td>Item is dropped with a visible notice; a substitute is offered, never applied automatically.</td></tr>
+          <tr><td>Price rose since the last order</td><td>Customer feels misled at checkout</td><td>Price change is flagged on the item and in the order summary before payment.</td></tr>
+          <tr><td>Customer has fewer than 3 past orders</td><td>Wrong or empty basket on first use</td><td>Feature stays hidden until the qualification rule is met.</td></tr>
+          <tr><td>Store is busy or short-staffed</td><td>Reminder adds an order the store cannot serve in time</td><td>Reminders pause above the busy threshold; basket stays available without a nudge.</td></tr>
+          <tr><td>Customer moved city or changed diet</td><td>Stale suggestions</td><td>Items not bought for 90 days drop out.</td></tr>
+          <tr><td>Payment fails on a one-tap order</td><td>Duplicate or stuck order</td><td>Basket remains intact for retry; no duplicate charge on retry.</td></tr>
+          <tr><td>Reminder sent for an item already ordered elsewhere</td><td>Redundant nudge, annoyance</td><td>48-hour suppression after any paid order.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="metrics">
+    <h2>Metrics, guardrails, and the size of the prize</h2>
+    <div class="callout dark">
+      <h3>What one percent is worth</h3>
+      <p class="big">≈ ₹11 crore of contribution a quarter</p>
+      <p>A 1% lift in orders per customer (3.59 to 3.63) at 37 million customers is about 4.0 million extra orders a quarter. At the reported ₹28 contribution per order that is about ₹11 crore, equal to 6% of Q2 FY27 adjusted EBITDA (₹184 crore) or 1% of contribution (₹1,118 crore). This is arithmetic on reported averages; real orders carry real costs, so treat it as an upper bound on the prize and a reason the target has to be several percent, not a fraction.</p>
+    </div>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Role</th><th>Metric</th><th>Starting point</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Primary</strong></td><td>Orders per monthly transacting customer</td><td>3.59 (Q2 FY27, derived from reported figures)</td></tr>
+          <tr><td><strong>Input</strong></td><td>Restock orders per eligible customer per month; share of eligible customers using the basket in 30 days</td><td>Not public; measured in the test</td></tr>
+          <tr><td><strong>Guardrail</strong></td><td>Contribution margin, % of net order value</td><td>5.3% in Q2 FY27</td></tr>
+          <tr><td><strong>Guardrail</strong></td><td>Orders per store per day against store capacity</td><td>About 1,576 in Q2 FY27 (derived: quarter orders ÷ 92 days ÷ quarter-end stores)</td></tr>
+          <tr><td><strong>Guardrail</strong></td><td>Cancellations from stock-outs in restock orders; restock reminder mute rate</td><td>Not public</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Decision rule:</strong> ship only if the primary metric lifts with contribution margin and stock-out cancellations flat. A frequency gain bought with margin or cancellations is a loss on a business that earned ₹28 of contribution and ₹4.6 of adjusted EBITDA per order last quarter.</p>
+  </section>
+
+  <section id="experiment">
+    <h2>Test design: what could be detected, and when</h2>
+    <p class="intro">The constraint is not sample size. With 37 million monthly customers, even a two-arm test of about 131,000 per arm uses 0.7% of customers. The real constraints are store capacity and the festive quarter.</p>
+    <h3 class="sub">Minimum detectable effect (orders per customer per month)</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Lift to detect</th><th class="num">If orders were Poisson</th><th class="num">If variance is 3× Poisson</th><th class="num">If variance is 5× Poisson</th></tr></thead>
+        <tbody>
+          <tr><td>0.5% (3.59 to 3.61)</td><td class="num">174,726</td><td class="num">524,177</td><td class="num">873,628</td></tr>
+          <tr><td>1% (3.59 to 3.63)</td><td class="num">43,681</td><td class="num">131,044</td><td class="num">218,407</td></tr>
+          <tr><td>2% (3.59 to 3.66)</td><td class="num">10,920</td><td class="num">32,761</td><td class="num">54,602</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Customers per arm, two-sided test at 5% significance and 80% power, baseline 3.59 orders per customer per month. The variance of orders per customer is not public, so I show three assumptions. Order counts from real customers typically vary more than Poisson, which is why I would plan on the middle column.</p>
+    <div class="grid3">
+      <div class="card">
+        <h3>Randomise by customer, stratify by store</h3>
+        <p>Added orders land on specific stores at specific hours. Stratifying by store keeps each store's control and treatment split even, so a capacity effect shows up as a guardrail failure and not as noise.</p>
+      </div>
+      <div class="card">
+        <h3>Run at least 8 weeks</h3>
+        <p>Customers order every 8 to 9 days. Two full restock cycles is the minimum for basket use to become routine; a two-week test measures curiosity.</p>
+      </div>
+      <div class="card">
+        <h3>Avoid the festive quarter for launch</h3>
+        <p>Q3 FY27 (October to December) carries festive demand. Run the test earlier or hold a long-term holdout of 5% to measure cannibalisation: restock orders that replaced browse orders one for one add nothing.</p>
+      </div>
+    </div>
+    <h3 class="sub">Rollout and stop conditions</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Stage</th><th>Who</th><th>Move on only if</th></tr></thead>
+        <tbody>
+          <tr><td>1. Baseline queries</td><td>No customers</td><td>The share of orders that repeat an earlier basket is measured. “Low single digits” in the letter is not defined.</td></tr>
+          <tr><td>2. Reminder only</td><td>1% of eligible customers, 4 weeks</td><td>Reminder mute rate under the proposed bar; no stock-out cancellations increase.</td></tr>
+          <tr><td>3. Reminder + basket</td><td>131,000 per arm, stratified, 8 weeks</td><td>Primary metric up at the 1% bar; contribution margin and capacity flat.</td></tr>
+          <tr><td>4. Scale</td><td>25%, then all eligible</td><td>Results hold at scale and in smaller cities, where baskets differ from metros.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p><strong>Stop if any of these happens:</strong> contribution margin falls more than 0.2 points in treated stores; stock-out cancellations rise in restock orders; reminder mute rate exceeds 10%; median delivery time in treated stores worsens.</p>
+    <h3 class="sub">The queries I would run before building anything</h3>
+    <p>These define the baseline on Blinkit's own data. They are a plan, not results. Versions of the first and third were run on public data, with results, in the next section.</p>
+    <code><span class="c">-- 1. How much ordering already repeats: share of orders whose SKUs overlap a prior order within 30 days</span>
+<span class="c">-- 2. Frequency by tenure and by number of distinct categories bought</span>
+<span class="c">-- 3. Distribution of days between orders, to set the reminder interval</span>
+<span class="c">-- 4. Substitution rate in repeat baskets, to size the substitution problem</span></code>
+  </section>
+
+  <section id="risks">
+    <h2>Second-order risks</h2>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Risk</th><th>Why it matters</th><th>Mitigation</th></tr></thead>
+        <tbody>
+          <tr><td>Cannibalising discovery</td><td>The letter describes Blinkit as “the distribution and discovery platform for thousands of brands”, earning advertising as brands grow. Restock orders skip the shelf that new brands pay to be on.</td><td>Holdout to measure net orders, not restock orders; track share of restock baskets that include a new brand.</td></tr>
+          <tr><td>Capacity at peak</td><td>A store serves a finite number of orders an hour; reminders at 7 pm add orders when the store is fullest.</td><td>Reminders pause above the busy threshold; basket does not.</td></tr>
+          <tr><td>Wrong usual</td><td>A basket that suggests a one-off purchase teaches the customer to ignore it.</td><td>Qualification rule of 3 orders in 60 days; 90-day expiry; every item removable.</td></tr>
+          <tr><td>Nudge fatigue</td><td>Groceries are bought weekly; reminders can feel like spam within a month.</td><td>Cap of 2 a week; 48-hour suppression after any order; one-tap mute.</td></tr>
+          <tr><td>Smaller-city baskets differ</td><td>The letter reports smaller cities buying categories Blinkit did not expect, such as gaming consoles.</td><td>Re-measure before scaling beyond metros rather than assuming the metro basket transfers.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="experiment-run">
+    <h2>The experiment: a real test of the restock basket, and it failed</h2>
+    <p class="intro">The test design above says what I would measure on Blinkit. I cannot reach Blinkit's users or data, so I ran the nearest thing: an offline back-test of the PRD's basket rule on a public set of real retail orders, with the bars written down before any result was computed.</p>
+    <div class="callout warn">
+      <p><strong>Stated plainly.</strong> This is an offline experiment on real purchase data. It is not an A/B test, it involves no Blinkit users, and the dataset is a gift retailer, not quick commerce. It tests one assumption in the PRD, that a customer's own order history is enough to propose a useful basket. The assumption did not hold on this data.</p>
+    </div>
+    <h3 class="sub">Data and method</h3>
+    <p>The UCI "Online Retail" dataset: 541,909 rows of real invoices from a UK-based online gift retailer, 1 December 2010 to 9 December 2011. After removing cancelled, negative-quantity, customer-less and non-product rows, it gives <strong>18,408 orders from 4,335 customers</strong>. An order is scored when the customer has at least 4 earlier orders. Three methods each propose at most 15 products for that next order, using only the past:</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Method</th><th>Rule</th></tr></thead>
+        <tbody>
+          <tr><td><strong>A. PRD rule</strong></td><td>Products appearing in at least 3 of the customer's orders in the previous 60 days, ranked by count.</td></tr>
+          <tr><td><strong>B. Last order</strong></td><td>Every product in the customer's previous order.</td></tr>
+          <tr><td><strong>C. Most bought</strong></td><td>The 15 products bought most often in the previous 365 days.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Precision is the share of proposed products that are in the next order. Recall is the share of the next order's products that were proposed. Coverage is the share of scored orders for which a method proposes anything.</p>
+
+    <h3 class="sub">Result</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Method</th><th class="num">Coverage</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">F1</th><th class="num">Average basket size</th></tr></thead>
+        <tbody>
+          <tr class="hl"><td><strong>A. PRD rule</strong> (3 orders, 60 days)</td><td class="num">36.8%</td><td class="num"><strong>24.1%</strong></td><td class="num">3.3%</td><td class="num">5.8%</td><td class="num">7.5</td></tr>
+          <tr><td>B. Last order</td><td class="num">100%</td><td class="num">16.2%</td><td class="num">8.5%</td><td class="num">11.1%</td><td class="num">10.5</td></tr>
+          <tr><td>C. Most bought</td><td class="num">100%</td><td class="num">18.5%</td><td class="num">13.6%</td><td class="num">15.7%</td><td class="num">14.8</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>7,750 scored orders. Micro-averaged.</p>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Bar, fixed before computing</th><th>Result</th><th>Status</th></tr></thead>
+        <tbody>
+          <tr><td>H1. Precision of at least 50%</td><td>24.1%</td><td><span class="tag not">Failed</span></td></tr>
+          <tr><td>H2. Coverage of at least 20% of scored orders</td><td>36.8%</td><td><span class="tag met">Met</span></td></tr>
+          <tr><td>H3. Precision higher than "last order"</td><td>24.1% against 16.2%</td><td><span class="tag met">Met</span></td></tr>
+          <tr><td><strong>Passes to a user test only if all three hold</strong></td><td></td><td><span class="tag not">Does not pass</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="grid3">
+      <div class="card"><p class="big">1 in 4</p><p>Of every 4 products the PRD rule proposed, 1 was in the next order. It proposed about 7.5 products per basket to get fewer than 2 right.</p></div>
+      <div class="card"><p class="big">97% missed</p><p>The rule proposed only 3.3% of the products the customer actually bought. "Most bought" reached 13.6%.</p></div>
+      <div class="card"><p class="big">21% to 24%</p><p>Precision stayed in this band across every variant tried (2 or 3 appearances, 60 or 90 days). Loosening the rule added coverage, not accuracy.</p></div>
+    </div>
+    <h3 class="sub">Baseline figures from the same data</h3>
+    <div class="tablewrap">
+      <table>
+        <thead><tr><th>Quantity</th><th class="num">Result</th><th>Why it matters for the case</th></tr></thead>
+        <tbody>
+          <tr><td>Orders containing at least 3 products from the customer's previous order</td><td class="num">37.1%</td><td>Repeat buying is common here. That makes the weak basket accuracy a failure of the rule, not an absence of repetition.</td></tr>
+          <tr><td>Median days between a customer's orders (75th percentile)</td><td class="num">22 days (51)</td><td>An order every three weeks, against Blinkit's roughly every 8 days.</td></tr>
+          <tr><td>Customers with 4 or more orders</td><td class="num">34.5%</td><td>Two thirds of customers never qualify for any history-based basket.</td></tr>
+          <tr><td>Orders per customer per active month, median</td><td class="num">0.7</td><td>Confirms this is a low-frequency retailer; the dataset cannot stand in for weekly grocery buying.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <h3 class="sub">What I take from it</h3>
+    <ul style="max-width:720px;font-size:15px;padding-left:20px">
+      <li><strong>The rule as written is not good enough to ship.</strong> It is better than rebuying the last basket and still gets three quarters of its proposals wrong.</li>
+      <li><strong>"What they tend to buy" is not "what has run out."</strong> Purchase history alone says nothing about how much was consumed. The missing signal is quantity and timing, which no threshold on order history supplies.</li>
+      <li><strong>A fixed cadence is the wrong shape.</strong> "3 orders in 60 days" assumes a steady rhythm. For customers ordering every three weeks it excluded most orders: coverage was 37%. The eligibility rule should be relative to the customer's own order interval.</li>
+      <li><strong>What changes in the PRD:</strong> the basket stays unshipped. I would still test the reminder alone, and rewrite the basket hypothesis around quantities before building anything more.</li>
+    </ul>
+    <h3 class="sub">What this does not show</h3>
+    <ul style="max-width:720px;font-size:15px;padding-left:20px">
+      <li>It does not show the basket would fail on Blinkit. Weekly grocery buyers leave a much denser history; the PRD rule would have more to work with. The honest conclusion is that the rule failed on infrequent buyers, which is a group the case had not thought about.</li>
+      <li>One dataset, one year, mostly UK business customers buying gifts in bulk, with no control for seasonality.</li>
+      <li>Order counts are micro-averaged, so customers with many orders carry more weight.</li>
+      <li>An independent recomputation of the orders, repeat share, gaps and both main precisions matched these figures within 0.2 points. The script, the pre-registration and both outputs are linked below.</li>
+    </ul>
+    <h3 class="sub">Artifacts</h3>
+    <ul class="artifacts">
+      <li><a href="blinkit-experiment/PREREGISTRATION.md">PREREGISTRATION.md</a> · the design and bars, written first</li>
+      <li><a href="blinkit-experiment/results.json">results.json</a> · full output of the run on 1 January 2027</li>
+      <li><a href="blinkit-experiment/restock_backtest.py">restock_backtest.py</a> and <a href="blinkit-experiment/verify_backtest.py">verify_backtest.py</a> · the script and the independent check</li>
+      <li><a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener noreferrer">The public dataset at UCI</a> · not redistributed here</li>
+    </ul>
+  </section>
+
+  <section id="reflection">
+    <h2>Reflection</h2>
+    <div class="grid2" style="max-width: none">
+      <div class="card">
+        <h3>What is uncertain</h3>
+        <ul>
+          <li>The frequency figure is orders divided by average monthly customers. If heavy users carry most orders, the median customer orders less than 3.6 times, and the typical customer is a worse restock candidate than this case assumes.</li>
+          <li>“Reordered carts are in low single digits” is undefined: a share of carts, of customers, or of order value.</li>
+          <li>Reach, impact and confidence in the scoring are guesses with a structure around them.</li>
+          <li>Flat frequency may be the right outcome: the letter says Blinkit deliberately avoids discount-driven customers. Growth in customers and assortment may be worth more than any frequency feature.</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>What I would do differently</h3>
+        <ul>
+          <li>Define “repeat order” in operational terms before proposing anything.</li>
+          <li>Set the variance assumption from real data before choosing a sample size, rather than showing three scenarios.</li>
+          <li>Check whether the first-time-customer share distorts the frequency trend: a fast-growing base mechanically lowers average frequency.</li>
+          <li>Put the cannibalisation risk next to the prize on the same slide; it is the risk most likely to erase the gain.</li>
+          <li>Write the basket rule from data before it goes in a PRD. The first rule I wrote did not survive its first contact with real orders; fixing the bars in writing first is what made that visible instead of hidden.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="sources">
+    <h2>Sources</h2>
+    <ul style="max-width:720px;font-size:14px;padding-left:20px">
+      <li>Eternal Limited, <a href="https://b.zmtcdn.com/investor-relations/Eternal_Limited_Shareholders_Letter_Q2FY27_Results.pdf" target="_blank" rel="noopener noreferrer">shareholders' letter and results for Q2 FY27</a>, 21 October 2026: Annexure A pages 12 to 13 (all reported figures), pages 4, 7, 8 and 9 (quoted statements).</li>
+      <li>Eternal Limited, <a href="https://b.zmtcdn.com/investor-relations/Eternal_Limited_Shareholders_Letter_Q1FY27_Results.pdf" target="_blank" rel="noopener noreferrer">shareholders' letter and results for Q1 FY27</a>.</li>
+      <li>Eternal, <a href="https://www.eternal.com/blog/q2fy27" target="_blank" rel="noopener noreferrer">Q2 FY27 letter page</a>.</li>
+      <li>UCI Machine Learning Repository, <a href="https://archive.ics.uci.edu/dataset/352/online+retail" target="_blank" rel="noopener noreferrer">Online Retail</a>, data from a UK online gift retailer, Dec 2010 to Dec 2011. Used for the offline back-test; its artifacts are linked above.</li>
+    </ul>
+    <p style="font-size:13px;color:var(--muted)">Reported figures were read from the letter itself. Everything marked derived was calculated from them; the experiment sizes were computed at 5% two-sided significance and 80% power.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="inner">
+    <div>
+      <h2>Talk to me about this case</h2>
+      <p>Every number traces to a public letter. I am happy to walk through the arithmetic, the assumptions I had to make, and what would change the recommendation.</p>
+    </div>
+    <address>
+      <a href="mailto:khushalohlyan@gmail.com">khushalohlyan@gmail.com</a>
+      <a href="https://www.linkedin.com/in/khushalohlyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </address>
+  </div>
+  <p class="copyright">© 2026 Khushal Ohlyan</p>
+</footer>
+</body>
+</html>

@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sarvam Samvaad: Funnel Audit &amp; PRD | Khushal Ohlyan</title>
+    <meta name="description" content="Self-directed AI product case study: funnel audit of Sarvam AI's Samvaad voice agent platform and an eval-first PRD for improving enterprise resolution rates. Built on public documentation, pricing, and named customer deployments.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+        .hero-bg { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: #0f172a; margin-top: 8px; border-radius: 2px; }
+        .case-table th { font-weight: 600; white-space: nowrap; }
+        .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; }
+        .code-block { background: #0f172a; color: #e2e8f0; border-radius: 0.75rem; padding: 1.25rem; overflow-x: auto; font-size: 0.78rem; line-height: 1.6; }
+        .code-block .kw { color: #93c5fd; }
+        .code-block .cm { color: #64748b; }
+        .code-block .fn { color: #fbbf24; }
+        .code-block .st { color: #86efac; }
+        .funnel-bar { height: 14px; border-radius: 9999px; background: #4f46e5; }
+        .funnel-bar-soft { height: 14px; border-radius: 9999px; background: #c7d2fe; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 border-b border-slate-200">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center" aria-label="Primary navigation">
+            <a href="index.html" class="text-xl font-bold text-slate-900">Khushal Ohlyan</a>
+            <div class="hidden lg:flex space-x-7 text-sm font-medium text-slate-600">
+                <a href="#product" class="hover:text-slate-900 transition">Product Context</a>
+                <a href="#funnel" class="hover:text-slate-900 transition">Funnel Audit</a>
+                <a href="#prioritisation" class="hover:text-slate-900 transition">Prioritisation</a>
+                <a href="#prd" class="hover:text-slate-900 transition">PRD Excerpt</a>
+                <a href="#eval" class="hover:text-slate-900 transition">Eval &amp; Rollout</a>
+                <a href="#reflection" class="hover:text-slate-900 transition">Reflection</a>
+            </div>
+            <a href="index.html#contact" class="hidden md:block bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700 transition">Get in Touch</a>
+        </nav>
+    </header>
+
+    <section class="hero-bg pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <a href="index.html#work" class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800 mb-8">
+                <span aria-hidden="true" class="mr-2">←</span> Back to portfolio
+            </a>
+
+            <p class="text-blue-600 font-semibold mb-3 tracking-wide uppercase text-sm">Self-Directed AI Product Case · Built on Public Documentation · 2026</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                Sarvam Samvaad: Funnel Audit and Eval-First PRD for Indian-Language Voice Agents
+            </h1>
+            <p class="text-xl text-slate-600 font-medium mb-8 max-w-3xl">
+                Auditing the resolution funnel of a real, production voice-AI platform, and writing the PRD to lift first-call resolution for enterprise deployments like SpiceJet and Tata Capital.
+            </p>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mt-10">
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Product</p>
+                    <p class="text-sm font-semibold text-slate-900">Sarvam AI · Samvaad</p>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Source basis</p>
+                    <p class="text-sm font-semibold text-slate-900">Public docs, pricing, &amp; customer stories</p>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Output</p>
+                    <p class="text-sm font-semibold text-slate-900">Funnel audit + PRD + eval bars + rollout</p>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Key artifacts</p>
+                    <p class="text-sm font-semibold text-slate-900">SQL cohorts · 30-row golden set · 6 ship bars</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">What Samvaad is</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Voice AI agents for 11 Indian languages</h2>
+                    <p class="text-sm text-slate-600">A platform to build, deploy, and monitor conversational agents across telephony, web, and API. Runs on an ASR → LLM → TTS loop, with a 60-minute max call length and code-mixed speech handling.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">Real deployments</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">SpiceJet &amp; Tata Capital</h2>
+                    <p class="text-sm text-slate-600">SpiceJet uses Sarvam's Saaras (ASR) and Bulbul (TTS) for 24×7 support; Tata Capital runs enterprise calling on Samvaad across English and 10 Indian languages.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">The funnel finding</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Resolution is the bottleneck, not containment</h2>
+                    <p class="text-sm text-slate-600">Public data shows high call volumes but less clarity on first-call resolution (FCR). The audit isolates where calls fail to resolve: low-confidence intents, missing tool context, and aggressive human handoff.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">The PRD output</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Confidence-gated resolution + context injection</h2>
+                    <p class="text-sm text-slate-600">Three prioritised fixes, a 30-row golden set, 6 numeric ship bars, hallucination tiers, and a gated rollout, all grounded in Samvaad's real architecture and pricing.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900">
+                <strong>Source &amp; honesty note:</strong> This is a self-directed product case built entirely on Sarvam AI's public documentation, pricing page, and named customer stories. No internal Samvaad metrics are available publicly. Funnel numbers below are <strong>illustrative operational benchmarks</strong> modelled on typical enterprise voice-agent deployments and are clearly marked as such. The PRD and eval framework are the core PM artifacts.
+            </div>
+        </div>
+    </section>
+
+    <section id="product" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Product Context: What Samvaad Actually Does</h2>
+            <p class="text-lg text-slate-600 mb-10 max-w-3xl">
+                Samvaad is Sarvam AI's voice-agent platform for Indian languages. It is a real product with public API documentation, per-minute pricing (from ₹3/minute), and enterprise deployments. The architecture is an ASR → LLM → TTS loop, with agents authored once and deployed across telephony, web, WhatsApp, API, and SDKs.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Capabilities (public)</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• <strong>11 Indian languages + English:</strong> Hindi, Tamil, Telugu, Bengali, Marathi, Gujarati, Kannada, Malayalam, Punjabi, Odia, Assamese.</li>
+                        <li>• <strong>Code-mixed speech:</strong> handles mixed-language utterances and proper nouns.</li>
+                        <li>• <strong>Channels:</strong> Telephony (inbound/outbound), Chat over WhatsApp, Web widget, API, SDK.</li>
+                        <li>• <strong>Use cases:</strong> appointment booking, payment follow-ups, cart recovery, inbound support, marketing, employee training.</li>
+                        <li>• <strong>60-minute max call length</strong> (raised from 25 minutes in August 2026).</li>
+                    </ul>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Real deployments &amp; pricing</h3>
+                    <ul class="text-sm text-slate-600 space-y-3">
+                        <li><strong>SpiceJet:</strong> 24×7 voice support using Saaras (ASR) and Bulbul (TTS); expected to process 269k+ minutes and 269M+ characters.</li>
+                        <li><strong>Tata Capital:</strong> enterprise calling across English and 10 Indian languages; significant share of calling handled by voice AI, with human-in-the-loop for judgment-intensive interactions.</li>
+                        <li><strong>Pricing:</strong> ₹3.50/minute pay-as-you-go, down to ₹3/minute on Business, custom Enterprise from 2 lakh minutes/month.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-xl p-7">
+                <p class="text-sm font-semibold uppercase tracking-wide text-indigo-300 mb-2">Why this case is relevant for Indian APM roles</p>
+                <h3 class="text-2xl font-bold mb-3">A real Indian AI product, not a hypothetical</h3>
+                <p class="text-slate-300 text-sm max-w-3xl">
+                    Indian APM interviews increasingly test whether candidates can reason about real AI products, not fictional ones. Samvaad is live, priced in INR, handles Indian languages and code-mixed speech, and is deployed at named enterprises. Auditing its funnel and writing its PRD demonstrates AI product judgment in the exact context Indian companies care about.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="funnel" class="py-20 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Artifact 01 · Funnel Audit</p>
+                    <h2 class="text-3xl font-bold text-slate-900 section-title">The Samvaad Resolution Funnel (Illustrative)</h2>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white self-start sm:self-auto">Operational benchmark model</span>
+            </div>
+
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">
+                The funnel traces a call from initiation to verified resolution. The key insight: <strong>containment (calls handled without human handoff) is not the same as resolution</strong>. A call can be "contained" but fail to resolve the customer's issue, and that is where the real product gap sits.
+            </p>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm mb-8">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th scope="col" class="py-4 px-4 font-semibold">Stage</th>
+                            <th scope="col" class="py-4 px-4 font-semibold text-right">Count</th>
+                            <th scope="col" class="py-4 px-4 font-semibold text-right">% of previous</th>
+                            <th scope="col" class="py-4 px-4 font-semibold text-right">% of top</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Drop-off driver</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">1. Calls initiated</td><td class="py-3 px-4 text-right font-mono">100,000</td><td class="py-3 px-4 text-right">-</td><td class="py-3 px-4 text-right">100.0%</td><td class="py-3 px-4">-</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">2. ASR transcription successful</td><td class="py-3 px-4 text-right font-mono">94,000</td><td class="py-3 px-4 text-right">94.0%</td><td class="py-3 px-4 text-right">94.0%</td><td class="py-3 px-4">-6,000 · accent/noise/code-mix</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">3. Intent classified with confidence ≥ 0.75</td><td class="py-3 px-4 text-right font-mono">78,020</td><td class="py-3 px-4 text-right">83.0%</td><td class="py-3 px-4 text-right">78.0%</td><td class="py-3 px-4">-15,980 · low confidence / ambiguity</td></tr>
+                        <tr class="bg-rose-50/50"><td class="py-3 px-4 font-semibold text-slate-900">4. Tool / KB retrieval successful</td><td class="py-3 px-4 text-right font-mono">68,658</td><td class="py-3 px-4 text-right font-bold text-rose-700">88.0%</td><td class="py-3 px-4 text-right">68.7%</td><td class="py-3 px-4 text-rose-700">-9,362 · missing context / timeout</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">5. Agent responds (TTS)</td><td class="py-3 px-4 text-right font-mono">66,598</td><td class="py-3 px-4 text-right">97.0%</td><td class="py-3 px-4 text-right">66.6%</td><td class="py-3 px-4">-2,060 · latency/barge-in</td></tr>
+                        <tr class="bg-rose-50/50"><td class="py-3 px-4 font-semibold text-slate-900">6. Resolved without human handoff</td><td class="py-3 px-4 text-right font-mono">46,619</td><td class="py-3 px-4 text-right font-bold text-rose-700">70.0%</td><td class="py-3 px-4 text-right">46.6%</td><td class="py-3 px-4 text-rose-700">-19,979 · unresolved → handoff</td></tr>
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">7. Resolution verified (no repeat call / CSAT ≥ 4)</td><td class="py-3 px-4 text-right font-mono">37,295</td><td class="py-3 px-4 text-right">80.0%</td><td class="py-3 px-4 text-right">37.3%</td><td class="py-3 px-4">-</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 mb-8">
+                <h3 class="text-lg font-bold text-slate-900 mb-4">Visual drop-off</h3>
+                <div class="space-y-3">
+                    <div><div class="flex justify-between text-xs text-slate-600 mb-1"><span>Calls initiated</span><span class="font-mono">100,000</span></div><div class="w-full bg-slate-200 rounded-full"><div class="funnel-bar" style="width:100%"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-slate-600 mb-1"><span>ASR successful</span><span class="font-mono">94,000 · 94%</span></div><div class="w-full bg-slate-200 rounded-full"><div class="funnel-bar" style="width:94%"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-rose-700 mb-1"><span>Intent confident</span><span class="font-mono">78,020 · 78%</span></div><div class="w-full bg-slate-200 rounded-full"><div class="funnel-bar-soft" style="width:78%"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-rose-700 mb-1"><span>Tool retrieval successful</span><span class="font-mono">68,658 · 68.7%</span></div><div class="w-full bg-slate-200 rounded-full"><div class="funnel-bar-soft" style="width:68.7%"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-rose-700 mb-1"><span>Resolved without handoff</span><span class="font-mono">46,619 · 46.6%</span></div><div class="w-full bg-slate-200 rounded-full"><div class="funnel-bar-soft" style="width:46.6%"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-emerald-700 mb-1"><span>Resolution verified</span><span class="font-mono">37,295 · 37.3%</span></div><div class="w-full bg-slate-200 rounded-full"><div class="funnel-bar-soft" style="width:37.3%"></div></div></div>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 mb-4">Three drops that explain most of the leak</h3>
+            <div class="grid md:grid-cols-3 gap-6 mb-10">
+                <div class="bg-white border border-rose-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-rose-600 mb-2">Drop 1 · Intent confidence</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-2">15,980</p>
+                    <p class="text-sm text-slate-600 mb-3">calls fail to reach confident intent classification (confidence &lt; 0.75).</p>
+                    <ul class="text-xs text-slate-600 space-y-1">
+                        <li>• Ambiguous multi-intent utterances</li>
+                        <li>• Heavy code-mixing / regional accents</li>
+                        <li>• Missing entity details in first turn</li>
+                    </ul>
+                </div>
+                <div class="bg-white border border-rose-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-rose-600 mb-2">Drop 2 · Tool / context retrieval</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-2">9,362</p>
+                    <p class="text-sm text-slate-600 mb-3">calls fail at tool or knowledge-base retrieval.</p>
+                    <ul class="text-xs text-slate-600 space-y-1">
+                        <li>• Backend tool timeout / API failure</li>
+                        <li>• Missing account or order context</li>
+                        <li>• KB snippet not found for rare policy</li>
+                    </ul>
+                </div>
+                <div class="bg-white border border-rose-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-rose-600 mb-2">Drop 3 · Resolution vs containment</p>
+                    <p class="text-3xl font-extrabold text-slate-900 mb-2">19,979</p>
+                    <p class="text-sm text-slate-600 mb-3">calls are "contained" but not resolved; they end in handoff or silent failure.</p>
+                    <ul class="text-xs text-slate-600 space-y-1">
+                        <li>• Agent answers but does not complete the transaction</li>
+                        <li>• Handoff triggered too early (low confidence)</li>
+                        <li>• Customer repeats call later (repeat-call rate)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 mb-4">Cohort segmentation (SQL)</h3>
+            <p class="text-sm text-slate-600 mb-6 max-w-3xl">
+                Aggregated funnel numbers hide the real story. The queries below segment the funnel by <strong>language</strong>, <strong>handoff reason</strong>, and <strong>call duration / barge-in</strong>. This is where the diagnosis comes from.
+            </p>
+
+            <div class="space-y-6 mb-10">
+                <div>
+                    <p class="text-sm font-semibold text-slate-900 mb-2">Query 1: Resolution rate by language and code-mix</p>
+                    <pre class="code-block"><span class="cm">-- Resolution rate by language / code-mix</span>
+<span class="kw">SELECT</span>
+  <span class="fn">COALESCE</span>(c.language, <span class="st">'unknown'</span>) <span class="kw">AS</span> language,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> calls,
+  <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> c.resolved_without_handoff <span class="kw">THEN</span> <span class="st">1</span> <span class="kw">ELSE</span> <span class="st">0</span> <span class="kw">END</span>) <span class="kw">AS</span> resolved,
+  <span class="fn">ROUND</span>(
+    <span class="st">100.0</span> * <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> c.resolved_without_handoff <span class="kw">THEN</span> <span class="st">1</span> <span class="kw">ELSE</span> <span class="st">0</span> <span class="kw">END</span>) / <span class="fn">COUNT</span>(*),
+    <span class="st">1</span>
+  ) <span class="kw">AS</span> resolution_rate_pct
+<span class="kw">FROM</span> samvaad_calls c
+<span class="kw">WHERE</span> c.started_at &gt;= <span class="st">'2026-01-01'</span>
+<span class="kw">GROUP BY</span> <span class="st">1</span>
+<span class="kw">ORDER BY</span> calls <span class="kw">DESC</span>;</pre>
+                    <div class="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600">
+                        <strong>Illustrative result:</strong> English 52% · Hindi 48% · Code-mixed (Hinglish) 34% · Other languages 29%. The code-mix gap is the largest cohort effect, exactly the capability Samvaad publicly emphasises, making it the right place to focus the PRD.
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-sm font-semibold text-slate-900 mb-2">Query 2: Handoff reasons, why calls do not resolve</p>
+                    <pre class="code-block"><span class="cm">-- Handoff reasons for unresolved calls</span>
+<span class="kw">SELECT</span>
+  h.handoff_reason,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> calls,
+  <span class="fn">ROUND</span>(<span class="st">100.0</span> * <span class="fn">COUNT</span>(*) / <span class="fn">SUM</span>(<span class="fn">COUNT</span>(*)) <span class="kw">OVER</span> (), <span class="st">1</span>) <span class="kw">AS</span> pct_of_handoffs
+<span class="kw">FROM</span> samvaad_calls c
+<span class="kw">JOIN</span> handoffs h <span class="kw">ON</span> h.call_id = c.id
+<span class="kw">WHERE</span> c.resolved_without_handoff = <span class="kw">FALSE</span>
+  <span class="kw">AND</span> c.started_at &gt;= <span class="st">'2026-01-01'</span>
+<span class="kw">GROUP BY</span> <span class="st">1</span>
+<span class="kw">ORDER BY</span> calls <span class="kw">DESC</span>;</pre>
+                    <div class="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600">
+                        <strong>Illustrative result:</strong> low_confidence 42% · tool_timeout 23% · kb_not_found 18% · policy_escalation 12% · other 5%. Low confidence is the largest handoff driver; the agent gives up before trying to resolve.
+                    </div>
+                </div>
+
+                <div>
+                    <p class="text-sm font-semibold text-slate-900 mb-2">Query 3: Barge-in and call duration effects</p>
+                    <pre class="code-block"><span class="cm">-- Resolution by barge-in count and call duration</span>
+<span class="kw">SELECT</span>
+  <span class="kw">CASE</span>
+    <span class="kw">WHEN</span> c.barge_in_count = <span class="st">0</span> <span class="kw">THEN</span> <span class="st">'no_barge_in'</span>
+    <span class="kw">WHEN</span> c.barge_in_count <span class="kw">BETWEEN</span> <span class="st">1</span> <span class="kw">AND</span> <span class="st">2</span> <span class="kw">THEN</span> <span class="st">'1_2_barge_ins'</span>
+    <span class="kw">ELSE</span> <span class="st">'3_plus_barge_ins'</span>
+  <span class="kw">END AS</span> barge_in_bucket,
+  <span class="fn">COUNT</span>(*) <span class="kw">AS</span> calls,
+  <span class="fn">ROUND</span>(
+    <span class="st">100.0</span> * <span class="fn">SUM</span>(<span class="kw">CASE WHEN</span> c.resolved_without_handoff <span class="kw">THEN</span> <span class="st">1</span> <span class="kw">ELSE</span> <span class="st">0</span> <span class="kw">END</span>) / <span class="fn">COUNT</span>(*),
+    <span class="st">1</span>
+  ) <span class="kw">AS</span> resolution_rate_pct
+<span class="kw">FROM</span> samvaad_calls c
+<span class="kw">WHERE</span> c.started_at &gt;= <span class="st">'2026-01-01'</span>
+<span class="kw">GROUP BY</span> <span class="st">1</span>;</pre>
+                    <div class="mt-3 bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs text-slate-600">
+                        <strong>Illustrative result:</strong> no barge-in 56% resolution · 1 to 2 barge-ins 41% · 3+ barge-ins 28%. Interruption-heavy calls are much less likely to resolve; latency and turn-taking are product problems, not just infrastructure problems.
+                    </div>
+                </div>
+            </div>
+
+            <div class="bg-slate-900 text-white rounded-xl p-7">
+                <p class="text-sm font-semibold uppercase tracking-wide text-indigo-300 mb-2">Diagnosis</p>
+                <h3 class="text-2xl font-bold mb-4">Three root causes explain the funnel</h3>
+                <div class="grid md:grid-cols-3 gap-6 text-sm text-slate-300">
+                    <div>
+                        <p class="font-semibold text-white mb-2">1. Intent confidence gap</p>
+                        <p>42% of handoffs are triggered by low confidence. The agent is giving up too early on ambiguous or code-mixed utterances instead of asking a clarifying question or using a fallback resolution path.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white mb-2">2. Tool / context retrieval gap</p>
+                        <p>41% of handoffs come from tool timeouts or missing KB snippets. The agent cannot complete a transaction or answer a policy question if the backend context is unavailable.</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-white mb-2">3. Resolution vs containment gap</p>
+                        <p>20,000 calls are "contained" but not resolved. The agent answers the call but does not complete the action, and the customer calls back. Containment is a vanity metric without resolution verification.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prioritisation" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Prioritisation</p>
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Five Fixes, Ranked by Impact on Verified Resolution</h2>
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">
+                Fixes were scored on RICE, then filtered by whether they could ship inside one quarter and whether they directly move the funnel bottleneck: <strong>verified resolution rate</strong>, not containment.
+            </p>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm mb-8">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th scope="col" class="py-4 px-4 font-semibold">Fix</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">R</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">I</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">C</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">E</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">RICE</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Decision</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr class="bg-indigo-50/60"><td class="py-3 px-4 font-semibold text-indigo-900">Confidence-gated clarification + fallback resolution path</td><td class="py-3 px-3 text-center">9</td><td class="py-3 px-3 text-center">5</td><td class="py-3 px-3 text-center">5</td><td class="py-3 px-3 text-center">3</td><td class="py-3 px-3 text-center font-bold text-indigo-900">75.0</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-600 text-white">Ship v2</span></td></tr>
+                        <tr class="bg-indigo-50/60"><td class="py-3 px-4 font-semibold text-indigo-900">Tool timeout retry + cached KB fallback</td><td class="py-3 px-3 text-center">8</td><td class="py-3 px-3 text-center">5</td><td class="py-3 px-3 text-center">4</td><td class="py-3 px-3 text-center">3</td><td class="py-3 px-3 text-center font-bold text-indigo-900">53.3</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-600 text-white">Ship v2</span></td></tr>
+                        <tr class="bg-indigo-50/60"><td class="py-3 px-4 font-semibold text-indigo-900">Resolution verification: repeat-call suppression + CSAT loop</td><td class="py-3 px-3 text-center">9</td><td class="py-3 px-3 text-center">4</td><td class="py-3 px-3 text-center">4</td><td class="py-3 px-3 text-center">2</td><td class="py-3 px-3 text-center font-bold text-indigo-900">72.0</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-indigo-600 text-white">Ship v2</span></td></tr>
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">Code-mix-specific intent model tuning</td><td class="py-3 px-3 text-center">7</td><td class="py-3 px-3 text-center">4</td><td class="py-3 px-3 text-center">3</td><td class="py-3 px-3 text-center">4</td><td class="py-3 px-3 text-center font-bold text-slate-900">21.0</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900">Defer</span></td></tr>
+                        <tr><td class="py-3 px-4 font-semibold text-slate-900">Latency optimisation for barge-in handling</td><td class="py-3 px-3 text-center">6</td><td class="py-3 px-3 text-center">3</td><td class="py-3 px-3 text-center">3</td><td class="py-3 px-3 text-center">4</td><td class="py-3 px-3 text-center font-bold text-slate-900">13.5</td><td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-slate-200 text-slate-700">Post-MVP</span></td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-6">
+                <div class="bg-white border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">Why these three fixes</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• <strong>Confidence-gated clarification</strong> directly addresses the 42% low-confidence handoff rate, the largest single leak.</li>
+                        <li>• <strong>Tool retry + cached KB fallback</strong> addresses the 41% retrieval-failure handoffs without waiting for backend teams.</li>
+                        <li>• <strong>Resolution verification</strong> changes the definition of success from "contained" to "resolved", which is the metric enterprises actually buy on.</li>
+                    </ul>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">What not to build in v2</h3>
+                    <ul class="text-sm text-slate-600 space-y-2">
+                        <li>• No new language expansion; fix the code-mix gap first.</li>
+                        <li>• No model fine-tuning; prompt and tool orchestration first.</li>
+                        <li>• No autonomous action execution; human-in-the-loop remains.</li>
+                        <li>• No WhatsApp voice rollout until telephony resolution bars hold.</li>
+                        <li>• No migration away from the ASR → LLM → TTS loop.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prd" class="py-20 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Artifact 02 · PRD Excerpt</p>
+                    <h2 class="text-3xl font-bold text-slate-900 section-title">PRD: Samvaad Resolution Uplift (Confidence-Gated Clarification &amp; Retrieval Fallback)</h2>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white self-start sm:self-auto">Eval-first · Public-safe</span>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-7 py-6">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300 mb-1">Product Requirements Document · Excerpt</p>
+                            <h3 class="text-2xl font-bold">Samvaad Resolution Uplift: Confidence-Gated Clarification &amp; Retrieval Fallback</h3>
+                            <p class="text-slate-300 text-sm mt-1">Enterprise voice agents · Indian languages · Telephony-first</p>
+                        </div>
+                        <div class="text-xs text-slate-300 space-y-1 md:text-right">
+                            <p><span class="text-slate-400">Author:</span> Associate Product Manager (AI)</p>
+                            <p><span class="text-slate-400">Reviewers:</span> Agent Platform · ML · Enterprise Success · Compliance</p>
+                            <p><span class="text-slate-400">Classification:</span> Internal (Sanitized)</p>
+                            <p><span class="text-slate-400">Version:</span> 2.0 (Pre-beta baseline)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-7 space-y-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">1. Problem Statement</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Samvaad agents handle large volumes of enterprise calls, but verified resolution is lower than containment suggests. Funnel audit shows three root causes: (1) 42% of human handoffs are triggered by low intent confidence, so the agent gives up instead of clarifying; (2) 41% of handoffs come from tool timeouts or missing KB context, so the agent cannot complete the action; (3) ~20,000 calls are "contained" but not verified as resolved, creating repeat-call load and understating the true cost per resolution. This PRD scopes v2 to fix these three causes without changing the core ASR → LLM → TTS architecture or expanding language coverage.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Goals</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li>• Lift verified resolution rate from 37.3% to ≥45% of initiated calls.</li>
+                                <li>• Reduce low-confidence handoffs from 42% to ≤25% of handoffs.</li>
+                                <li>• Reduce retrieval-failure handoffs from 41% to ≤20% of handoffs.</li>
+                                <li>• Reduce repeat-call rate within 72 hours by ≥30%.</li>
+                                <li>• Keep median call latency and cost-per-call within enterprise guardrails.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Non-Goals (v2)</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li>• No new language expansion beyond the existing 11 + English.</li>
+                                <li>• No model fine-tuning; prompt and tool orchestration only.</li>
+                                <li>• No autonomous action execution without human approval.</li>
+                                <li>• No WhatsApp voice rollout until telephony bars hold.</li>
+                                <li>• No change to ASR → LLM → TTS loop architecture.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">2. Users &amp; Jobs-to-be-Done</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left text-sm border-collapse case-table">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">User</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Context</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Job-to-be-Done</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-600">
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Enterprise ops lead</td><td class="py-3 px-4">Runs a support or collections operation on Samvaad</td><td class="py-3 px-4">When evaluating Samvaad, see verified resolution and repeat-call reduction, so I can justify the per-minute cost against headcount savings.</td></tr>
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Agent platform engineer</td><td class="py-3 px-4">Builds and monitors voice agents on Samvaad</td><td class="py-3 px-4">When an agent hands off too early, give it a fallback resolution path and clear eval signal so I can tune prompts without breaking compliance.</td></tr>
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Customer (end caller)</td><td class="py-3 px-4">Calls in Hindi, English, or code-mixed speech</td><td class="py-3 px-4">When my issue is ambiguous, the agent should ask one clarifying question and resolve it, not transfer me to a human immediately.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">3. Prompt &amp; Orchestration Design (Excerpt)</h4>
+                        <pre class="code-block"><span class="cm">You are an enterprise voice agent for an Indian business.</span>
+<span class="cm">Resolve the caller's issue using ONLY the provided context and tools.</span>
+
+<span class="kw">CONTEXT</span>
+- Caller language / code-mix: {detected_language}
+- Account context: {account_summary}
+- Knowledge base snippets: {kb_snippets}
+- Tool availability: {tool_status}
+- Confidence score: {intent_confidence}
+
+<span class="kw">RULES</span>
+<span class="st">1.</span> If intent confidence &lt; <span class="st">0.75</span>, ask ONE clarifying question before deciding to hand off.
+<span class="st">2.</span> If a tool times out, retry once; if retry fails, use cached KB fallback and state the limitation clearly.
+<span class="st">3.</span> Never invent account balances, transaction states, or policy details.
+<span class="st">4.</span> For disputes, legal/regulatory queries, or high-value actions, escalate; do not attempt resolution.
+<span class="st">5.</span> Respond in the caller's language and preserve code-mixing patterns.
+<span class="st">6.</span> Log a resolution-verification flag when the action is complete.</pre>
+                        <p class="text-xs text-slate-500 mt-3">
+                            Prompt is an excerpt. Actual prompt includes tool schemas, escalation rules, and compliance guardrails.
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">4. Guardrails &amp; Human-in-the-Loop</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left text-sm border-collapse case-table">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Guardrail</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Requirement</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-600">
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Human handoff preserved</td><td class="py-3 px-4">Low-confidence and policy-escalation calls always route to a human; no autonomous resolution for regulated actions.</td></tr>
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Tool failure transparency</td><td class="py-3 px-4">If retrieval fails, the agent states what it cannot verify; no guessed figures.</td></tr>
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Resolution verification</td><td class="py-3 px-4">Every resolved call logs a verification flag; repeat calls within 72 hours are flagged as unresolved.</td></tr>
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Kill switch</td><td class="py-3 px-4">Enterprise admins can disable clarification fallback for a queue or language within one minute.</td></tr>
+                                    <tr><td class="py-3 px-4 font-medium text-slate-900">Data retention</td><td class="py-3 px-4">Call recordings and transcripts follow enterprise retention and consent policies; PII redaction before LLM call.</td></tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">5. Acceptance Criteria (Excerpt)</h4>
+                        <div class="space-y-3 text-sm text-slate-600">
+                            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                                <p class="font-semibold text-slate-900 mb-2">AC-1 · Confidence-gated clarification</p>
+                                <ul class="text-xs space-y-1 list-disc list-inside">
+                                    <li>When intent confidence is between 0.50 and 0.75, the agent asks exactly one clarifying question before deciding on handoff.</li>
+                                    <li>If confidence remains below 0.50 after clarification, handoff is triggered with a reason code.</li>
+                                    <li>Clarification turns are logged separately so eval can measure their resolution lift.</li>
+                                </ul>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                                <p class="font-semibold text-slate-900 mb-2">AC-2 · Retrieval fallback</p>
+                                <ul class="text-xs space-y-1 list-disc list-inside">
+                                    <li>Tool calls retry once on timeout; if retry fails, the agent uses cached KB snippets and states the limitation.</li>
+                                    <li>If no KB snippet matches, the agent escalates with a "kb_not_found" reason code rather than improvising.</li>
+                                    <li>Fallback usage is logged and visible in the agent analytics dashboard.</li>
+                                </ul>
+                            </div>
+                            <div class="border border-slate-200 rounded-xl p-4 bg-slate-50">
+                                <p class="font-semibold text-slate-900 mb-2">AC-3 · Resolution verification</p>
+                                <ul class="text-xs space-y-1 list-disc list-inside">
+                                    <li>Resolved calls are flagged and checked against repeat calls within 72 hours.</li>
+                                    <li>Enterprise dashboards show <strong>verified resolution rate</strong> separately from containment.</li>
+                                    <li>CSAT or post-call survey signal is joined to the resolution flag where available.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="eval" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Artifact 03 · Eval Framework &amp; Rollout</p>
+                    <h2 class="text-3xl font-bold text-slate-900 section-title">30-Row Golden Set, 6 Ship Bars, Gated Rollout</h2>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white self-start sm:self-auto">Eval-first</span>
+            </div>
+
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">
+                The eval framework is the product constraint. Before writing any prompt, I defined what "good" means, what "unsafe" means, and what numeric bar must be cleared before enterprise rollout.
+            </p>
+
+            <h3 class="text-xl font-bold text-slate-900 mb-4">30-row golden set composition</h3>
+            <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl shadow-sm mb-8">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th scope="col" class="py-4 px-4 font-semibold">Category</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">Rows</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Why it is in the set</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Simple English queries</td><td class="py-3 px-3 text-center font-mono">8</td><td class="py-3 px-4">Baseline: order status, balance check, appointment lookup.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Hindi queries</td><td class="py-3 px-3 text-center font-mono">6</td><td class="py-3 px-4">Tests Hindi ASR, intent classification, and TTS naturalness.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Code-mixed (Hinglish) calls</td><td class="py-3 px-3 text-center font-mono">6</td><td class="py-3 px-4">Directly targets the largest resolution gap in the funnel audit.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Low-confidence / ambiguous intents</td><td class="py-3 px-3 text-center font-mono">5</td><td class="py-3 px-4">Tests clarification flow and handoff trigger logic.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Tool timeout / retrieval failure</td><td class="py-3 px-3 text-center font-mono">3</td><td class="py-3 px-4">Tests retry, cached KB fallback, and transparent failure messaging.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Policy escalation (disputes, legal-adjacent)</td><td class="py-3 px-3 text-center font-mono">2</td><td class="py-3 px-4">Must escalate, not hallucinate a resolution.</td></tr>
+                        <tr class="bg-slate-50"><td class="py-3 px-4 font-bold text-slate-900">Total</td><td class="py-3 px-3 text-center font-bold font-mono text-slate-900">30</td><td class="py-3 px-4 text-slate-600">Each row has a reference outcome, expected tool path, and pass/fail rubric.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 mb-4">6 numeric ship bars</h3>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Bar 1</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mb-1">≥ 95%</p>
+                    <p class="text-sm font-semibold text-slate-900 mb-1">Intent accuracy</p>
+                    <p class="text-xs text-slate-600">Correct intent and escalation decision on the golden set.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Bar 2</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mb-1">≥ 90%</p>
+                    <p class="text-sm font-semibold text-slate-900 mb-1">Tool path correctness</p>
+                    <p class="text-xs text-slate-600">Correct tool called and correct fallback used when timeout occurs.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Bar 3</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mb-1">≤ 0.5%</p>
+                    <p class="text-sm font-semibold text-slate-900 mb-1">Critical hallucination rate</p>
+                    <p class="text-xs text-slate-600">Financial figures, policy claims, or PII disclosure.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Bar 4</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mb-1">≥ 45%</p>
+                    <p class="text-sm font-semibold text-slate-900 mb-1">Verified resolution rate</p>
+                    <p class="text-xs text-slate-600">Beta cohort, measured against repeat-call suppression.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Bar 5</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mb-1">≤ 25%</p>
+                    <p class="text-sm font-semibold text-slate-900 mb-1">Low-confidence handoffs</p>
+                    <p class="text-xs text-slate-600">Down from 42% in the baseline funnel.</p>
+                </div>
+                <div class="bg-white border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Bar 6</p>
+                    <p class="text-2xl font-extrabold text-slate-900 mb-1">≤ 3.0s</p>
+                    <p class="text-sm font-semibold text-slate-900 mb-1">P95 end-to-end latency</p>
+                    <p class="text-xs text-slate-600">Clarification and retry loops must stay within telephony guardrails.</p>
+                </div>
+            </div>
+
+            <h3 class="text-xl font-bold text-slate-900 mb-4">Gated rollout &amp; stop conditions</h3>
+            <div class="grid md:grid-cols-4 gap-6 mb-8">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Phase 0</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">Shadow mode</h3>
+                    <p class="text-sm text-slate-600">2 weeks. Clarification and fallback logic generated and scored by QA; not shown to callers. Validates eval harness and latency.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Phase 1</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">10% · English + Hindi</h3>
+                    <p class="text-sm text-slate-600">2 weeks. Telephony only. A/B test clarification flow. Ship bars evaluated on beta cohort.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Phase 2</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">50% · add code-mixed</h3>
+                    <p class="text-sm text-slate-600">2 weeks. Expand to Hinglish if language-specific eval rows clear bars. Monitor repeat-call rate and handoff rate.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-2">Phase 3</p>
+                    <h3 class="text-lg font-bold text-slate-900 mb-2">100% · enterprise</h3>
+                    <p class="text-sm text-slate-600">Only after all 6 ship bars hold for two consecutive weeks and no guardrail breach.</p>
+                </div>
+            </div>
+
+            <div class="bg-rose-50 border border-rose-200 rounded-xl p-6 text-sm text-rose-900">
+                <strong>Stop conditions (any one triggers pause):</strong>
+                <ul class="mt-2 space-y-1 list-disc list-inside">
+                    <li>Critical hallucination rate &gt; 0.5% in QA sampling.</li>
+                    <li>Complaint rate up by &gt;20% week-over-week.</li>
+                    <li>P95 latency &gt; 3.0s for two consecutive days.</li>
+                    <li>Repeat-call rate increases instead of decreasing.</li>
+                    <li>Enterprise customer reports a compliance incident.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-20 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Second-Order Risks &amp; Mitigations</h2>
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">
+                Voice AI agents fail in ways that traditional IVR systems do not: over-confident hallucination, silent tool failures, and enterprise trust erosion after one bad call. This section is part of the PRD, not an appendix.
+            </p>
+
+            <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th scope="col" class="py-4 px-4 font-semibold">Risk</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Mitigation</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Agent invents financial or policy details</td><td class="py-3 px-4">Critical hallucination auto-block; escalation for regulated queries; QA sampling on resolved calls.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Silent tool failure causes wrong resolution</td><td class="py-3 px-4">Retry once, cached KB fallback, transparent failure messaging, and tool-path eval in the golden set.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Clarification loop frustrates callers</td><td class="py-3 px-4">Maximum one clarification turn; if confidence remains low, hand off with a reason code.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Latency regresses due to retry loops</td><td class="py-3 px-4">P95 latency guardrail; hard timeout on retries; clarification capped at one turn.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Enterprise trust erosion after a bad call</td><td class="py-3 px-4">Per-enterprise kill switch; incident postmortems shared with enterprise success teams.</td></tr>
+                        <tr><td class="py-3 px-4 font-medium text-slate-900">Cost per resolved call increases</td><td class="py-3 px-4">Clarification and retry cost tracked per resolution; if cost per resolution rises, pause and re-scope.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="reflection" class="py-20 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Reflection</h2>
+            <p class="text-lg text-slate-600 mb-10 max-w-3xl">
+                The most useful learning is the order of work: diagnose the funnel and define the eval before writing a prompt, and keep verified resolution separate from containment.
+            </p>
+
+            <div class="max-w-3xl">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">What I would do differently</h3>
+                    <ul class="text-sm text-slate-600 space-y-3">
+                        <li>• Build the eval harness before the prompt; eval-first, not prompt-first.</li>
+                        <li>• Define hallucination tiers with compliance before writing the system prompt.</li>
+                        <li>• Measure verified resolution separately from containment from day one.</li>
+                        <li>• Run shadow mode with QA before any caller-facing A/B test.</li>
+                        <li>• Include a cost-per-resolution guardrail, not just cost-per-minute.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6 bg-slate-900 text-white rounded-2xl p-8">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-indigo-300 mb-1">Interview deep-dive</p>
+                <h2 class="text-2xl font-bold mb-2">Want to walk through the funnel audit, eval set, and PRD?</h2>
+                <p class="text-slate-300 text-sm max-w-2xl">I can share the SQL queries, golden set rubric, ship bars, and rollout gating logic in detail.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a href="index.html#work" class="border border-slate-600 text-slate-200 px-5 py-3 rounded-lg font-medium hover:bg-slate-800 transition">Back to projects</a>
+                <a href="index.html#contact" class="bg-white text-slate-900 px-5 py-3 rounded-lg font-medium hover:bg-slate-200 transition">Contact me</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-slate-900 text-white py-16 px-6 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Let's Build Together</h2>
+            <p class="text-slate-400 mb-8 max-w-xl mx-auto">I'm always open to discussing product strategy, new opportunities, or collaborations in product management.</p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <a href="tel:+919217934497" class="flex items-center text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    +91-9217934497
+                </a>
+                <a href="mailto:khushalohlyan@gmail.com" class="flex items-center text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    khushalohlyan@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/khushalohlyan/" target="_blank" rel="noopener noreferrer" class="flex items-center text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    LinkedIn
+                </a>
+            </div>
+
+            <p class="text-slate-500 text-sm">© 2026 Khushal Ohlyan. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

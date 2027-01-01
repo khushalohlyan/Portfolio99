@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLR HMI Climate Control: Case Study | Khushal Ohlyan</title>
+    <meta name="description" content="Complete case study: owning safety-critical HMI climate control product definition, PRD, backlog prioritisation across 10+ features and 2 vehicle programmes, and 5+ usability/validation studies at Jaguar Land Rover.">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+        .hero-bg { background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .card-hover { transition: transform 0.3s ease, box-shadow 0.3s ease; }
+        .card-hover:hover { transform: translateY(-5px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04); }
+        .section-title::after { content: ''; display: block; width: 60px; height: 4px; background: #0f172a; margin-top: 8px; border-radius: 2px; }
+        .case-table th { font-weight: 600; white-space: nowrap; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <header class="fixed top-0 w-full bg-white/90 backdrop-blur-sm z-50 border-b border-slate-200">
+        <nav class="max-w-6xl mx-auto px-6 py-4 flex justify-between items-center" aria-label="Primary navigation">
+            <a href="index.html" class="text-xl font-bold text-slate-900">Khushal Ohlyan</a>
+            <div class="hidden lg:flex space-x-7 text-sm font-medium text-slate-600">
+                <a href="#context" class="hover:text-slate-900 transition">Context</a>
+                <a href="#decision" class="hover:text-slate-900 transition">Decision</a>
+                <a href="#prd" class="hover:text-slate-900 transition">PRD Excerpt</a>
+                <a href="#prioritisation" class="hover:text-slate-900 transition">Prioritisation</a>
+                <a href="#usability" class="hover:text-slate-900 transition">Usability Studies</a>
+                <a href="#reflection" class="hover:text-slate-900 transition">Reflection</a>
+            </div>
+            <a href="index.html#contact" class="hidden md:block bg-slate-900 text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-slate-700 transition">Get in Touch</a>
+        </nav>
+    </header>
+
+    <section class="hero-bg pt-32 pb-20 px-6">
+        <div class="max-w-5xl mx-auto">
+            <a href="index.html#work" class="inline-flex items-center text-sm font-medium text-indigo-600 hover:text-indigo-800 mb-8">
+                <span aria-hidden="true" class="mr-2">←</span> Back to portfolio
+            </a>
+
+            <p class="text-blue-600 font-semibold mb-3 tracking-wide uppercase text-sm">PM Work · Jaguar Land Rover · Gaydon, UK</p>
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 leading-tight mb-6">
+                Next-Gen Infotainment Climate Controls: Physical Dials to Hybrid Haptic-Touch
+            </h1>
+            <p class="text-xl text-slate-600 font-medium mb-8 max-w-3xl">
+                Owning product definition, PRD authorship, backlog prioritisation across 10+ HMI features and 2 vehicle programmes, and 5+ usability/validation studies inside safety-critical constraints.
+            </p>
+
+            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 max-w-4xl mt-10">
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Role</p>
+                    <p class="text-sm font-semibold text-slate-900">Associate Product Manager</p>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Timeline</p>
+                    <p class="text-sm font-semibold text-slate-900">Feb 2025 to Nov 2026</p>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Scope</p>
+                    <p class="text-sm font-semibold text-slate-900">10+ HMI features · 2 programmes</p>
+                </div>
+                <div class="bg-white/90 border border-slate-200 rounded-xl p-5">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1">Headline outcome</p>
+                    <p class="text-sm font-semibold text-slate-900">Hybrid haptic-touch direction validated in 5+ studies</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-6xl mx-auto">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">The Problem</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">High-frequency safety-adjacent control surface</h2>
+                    <p class="text-sm text-slate-600">Climate controls are used frequently, often with minimal visual attention. Transitioning from physical dials risked distraction, glove/thermal usability failure, and programme rework.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">My Ownership</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">PRDs, user stories, metrics &amp; backlog</h2>
+                    <p class="text-sm text-slate-600">Owned backlog prioritisation across 10+ HMI features and 2 programmes; wrote PRDs and user stories; coordinated design, engineering, and human factors.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">The Decision</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Hybrid haptic-touch over full glass or dials</h2>
+                    <p class="text-sm text-slate-600">Rejected full touchscreen (human-factors/distraction risk) and retained dials (design language &amp; hardware cost trajectory). Chose hybrid haptic-touch.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-6 card-hover">
+                    <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600 mb-3">The Outcome</p>
+                    <h2 class="text-lg font-bold text-slate-900 mb-2">Validated direction, clearer requirements</h2>
+                    <p class="text-sm text-slate-600">5+ usability/validation studies informed the UI transition; explicit acceptance criteria, an edge-case table, and one cross-team review checklist reduced ambiguity in the requirements.</p>
+                </div>
+            </div>
+
+            <div class="mt-8 bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-900">
+                <strong>Confidentiality &amp; reconstruction note:</strong> JLR product specs, exact part numbers, raw study scores, and internal programme codenames are confidential. All artifacts below are public-safe reconstructions with normalized/redacted figures. Exact tables and permitted excerpts can be walked through in interview.
+            </div>
+        </div>
+    </section>
+
+    <section id="context" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Context &amp; Ownership Boundary</h2>
+            <p class="text-lg text-slate-600 mb-10 max-w-3xl">
+                The two vehicle programmes were moving to a modern glass-heavy cabin design language, but climate controls carry safety, human-factors, and hardware dependencies that differ from entertainment surfaces.
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-6 mb-8">
+                <div class="bg-white border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Constraint Stack</h3>
+                    <ul class="text-sm text-slate-600 space-y-3">
+                        <li><strong class="text-slate-900">Safety &amp; Human Factors:</strong> Driver attention, glance time, tactile discrimination, and failure-state recovery must pass validation.</li>
+                        <li><strong class="text-slate-900">Design Language:</strong> Next-gen interior moves away from protruding physical dial banks toward integrated surfaces.</li>
+                        <li><strong class="text-slate-900">Hardware Cost Envelope:</strong> Dedicated mechanical dial assemblies carry BOM, packaging, and harness cost across two programmes.</li>
+                        <li><strong class="text-slate-900">Dual-Programme Dependency:</strong> Shared HMI architecture must accommodate different trim levels and launch windows.</li>
+                        <li><strong class="text-slate-900">Timeline:</strong> Validation findings arriving late would block tooling freeze and cause costly rework.</li>
+                    </ul>
+                </div>
+
+                <div class="bg-white border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-xl font-bold text-slate-900 mb-3">Explicit Ownership Boundary</h3>
+                    <div class="space-y-4 text-sm">
+                        <div>
+                            <p class="font-semibold text-slate-900 mb-1">I owned:</p>
+                            <ul class="text-slate-600 space-y-1">
+                                <li>• Backlog prioritisation for 10+ HMI features across 2 programmes</li>
+                                <li>• PRDs and user stories for next-gen climate controls</li>
+                                <li>• Success metric definition and 5+ usability/validation studies</li>
+                                <li>• Requirements clarity and cross-team review process</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-slate-900 mb-1">I influenced:</p>
+                            <ul class="text-slate-600 space-y-1">
+                                <li>• Transition from physical dials to hybrid haptic-touch UI</li>
+                                <li>• Coordination across design, engineering, and human-factors teams from concept through pre-launch validation</li>
+                                <li>• Trade-off sequencing between the two programmes</li>
+                            </ul>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-slate-900 mb-1">I did not own:</p>
+                            <ul class="text-slate-600 space-y-1">
+                                <li>• Engineering delivery, final safety sign-off, or programme P&amp;L</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="decision" class="py-20 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto">
+            <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Chapter 1 · Product Definition</p>
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Options Considered and Rejected</h2>
+            <p class="text-lg text-slate-600 mb-10 max-w-3xl">
+                Rather than treating the move to glass as a foregone conclusion, I structured the decision around three viable interaction models and tested each against the constraint stack.
+            </p>
+
+            <div class="overflow-x-auto bg-slate-50 border border-slate-200 rounded-xl mb-8">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead>
+                        <tr class="border-b border-slate-200 bg-slate-100">
+                            <th scope="col" class="py-4 px-6 font-semibold text-slate-900">Option</th>
+                            <th scope="col" class="py-4 px-6 font-semibold text-slate-900">What it optimised</th>
+                            <th scope="col" class="py-4 px-6 font-semibold text-slate-900">Why it lost / won</th>
+                            <th scope="col" class="py-4 px-6 font-semibold text-slate-900">Outcome</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr>
+                            <td class="py-4 px-6 font-semibold text-slate-900">Retained physical dials</td>
+                            <td class="py-4 px-6">Proven tactile usability, low glance demand, muscle memory</td>
+                            <td class="py-4 px-6">Fights next-gen design language and leaves hardware cost/packaging on two programmes unresolved; limits surface configurability.</td>
+                            <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-slate-200 text-slate-700">Rejected</span></td>
+                        </tr>
+                        <tr>
+                            <td class="py-4 px-6 font-semibold text-slate-900">Full touchscreen (all-glass)</td>
+                            <td class="py-4 px-6">Maximum design freedom, lowest physical BOM, clean cabin</td>
+                            <td class="py-4 px-6">Human-factors validation and safety constraints raised distraction and off-time risk; poor tactile feedback for temperature/fan adjustment.</td>
+                            <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-rose-100 text-rose-800">Rejected</span></td>
+                        </tr>
+                        <tr class="bg-indigo-50/70">
+                            <td class="py-4 px-6 font-semibold text-indigo-900">Hybrid haptic-touch</td>
+                            <td class="py-4 px-6 text-indigo-900">Tactile/haptic cue on a touch surface, preserves design language, reduces dedicated mechanical hardware</td>
+                            <td class="py-4 px-6 text-indigo-900">Balanced human-factors validation with design language, hardware cost, and dual-programme timing; usability studies supported the transition.</td>
+                            <td class="py-4 px-6"><span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-indigo-600 text-white">Chosen</span></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="prd" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Artifact 01 · Redacted PRD Excerpt</p>
+                    <h2 class="text-3xl font-bold text-slate-900 section-title">PRD: Next-Gen Infotainment Climate Controls</h2>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white self-start sm:self-auto">Public-safe reconstruction</span>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
+                <div class="bg-slate-900 text-white px-7 py-6">
+                    <div class="flex flex-col md:flex-row md:justify-between md:items-start gap-4">
+                        <div>
+                            <p class="text-xs font-semibold uppercase tracking-widest text-indigo-300 mb-1">Product Requirements Document · Excerpt</p>
+                            <h3 class="text-2xl font-bold">Next-Gen HMI: Climate Control Surface (Hybrid Haptic-Touch)</h3>
+                            <p class="text-slate-300 text-sm mt-1">Two vehicle programmes · Concept through pre-launch validation</p>
+                        </div>
+                        <div class="text-xs text-slate-300 space-y-1 md:text-right">
+                            <p><span class="text-slate-400">Author:</span> Associate Product Manager (HMI)</p>
+                            <p><span class="text-slate-400">Reviewers:</span> Design · Engineering · Human Factors</p>
+                            <p><span class="text-slate-400">Classification:</span> Internal (Sanitized)</p>
+                            <p><span class="text-slate-400">Version:</span> 1.4 (Pre-validation baseline)</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="p-7 space-y-8">
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">1. Problem Statement &amp; Opportunity</h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Climate controls are among the most frequently adjusted surfaces in the vehicle cabin and are routinely operated with limited visual attention. The next-gen interior programme removes traditional physical dial banks in favour of integrated surfaces. Without a deliberate interaction model, moving climate controls onto glass risks increased off-road glance time, lower tactile confidence (especially with gloves or vibration), and late-stage validation failures across two vehicle programmes.
+                        </p>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Goals</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li>• Define a climate interaction model that passes human-factors and usability validation without retaining full mechanical dial banks.</li>
+                                <li>• Provide unambiguous requirements for primary controls: dual-zone temperature, fan speed, airflow mode, defrost, and recirculation.</li>
+                                <li>• Ensure one-touch access and recoverable failure states for safety-adjacent operations (e.g., MAX defrost).</li>
+                                <li>• Design for reuse across two vehicle programmes with differing trim/hardware envelopes.</li>
+                                <li>• Reduce requirement ambiguity and cross-team rework between design, engineering, and human factors.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Non-Goals (v1)</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li>• Full vehicle-wide UX redesign outside climate/thermal controls.</li>
+                                <li>• Custom third-party climate app integrations or aftermarket hardware.</li>
+                                <li>• Replacing voice or steering-wheel controls (retained as complementary fallback paths).</li>
+                                <li>• Autonomous thermal AI prediction (parked for post-launch exploration).</li>
+                                <li>• Final safety sign-off or hardware sourcing decisions (owned by respective functions).</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">2. Primary Users &amp; Jobs-to-be-Done</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left text-sm border-collapse case-table">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">User</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Context</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Job-to-be-Done</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-600">
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Driver</td>
+                                        <td class="py-3 px-4">Operating vehicle in mixed traffic/weather; attention primarily on road</td>
+                                        <td class="py-3 px-4">When cabin temperature changes or windows fog, adjust climate quickly and confidently with minimal eyes-off-road time, so I stay focused and comfortable.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Front passenger</td>
+                                        <td class="py-3 px-4">Seated beside driver; may adjust own zone or assist with defrost</td>
+                                        <td class="py-3 px-4">When my zone is uncomfortable, change temperature/fan without disrupting driver controls.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Gloved / cold-weather driver</td>
+                                        <td class="py-3 px-4">Wearing winter/utility gloves; reduced fine-motor precision</td>
+                                        <td class="py-3 px-4">When wearing gloves, operate high-frequency climate controls reliably without removing gloves or relying on tiny targets.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">3. Key User Stories &amp; Acceptance Criteria (Excerpt)</h4>
+                        <div class="space-y-4">
+                            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded">US-01 · P0</span>
+                                    <span class="text-xs font-semibold text-slate-500">Hybrid Temperature Control</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-900 mb-3">
+                                    As a driver, I want to adjust cabin temperature using a hybrid touch/haptic slider or control zone with tactile confirmation, so that I can make precise adjustments with minimal visual attention.
+                                </p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li><strong>AC-1.1:</strong> Control responds to swipe/tap and provides distinct haptic feedback for each step / major threshold.</li>
+                                    <li><strong>AC-1.2:</strong> Current set temperature remains persistently visible in the climate dock on the main display and remains legible under glare conditions.</li>
+                                    <li><strong>AC-1.3:</strong> Hit target meets minimum touch/glove target size defined by human-factors guidelines.</li>
+                                    <li><strong>AC-1.4:</strong> Voice command ("Set temperature to 21°C") and steering-wheel shortcut remain functional fallbacks.</li>
+                                    <li><strong>AC-1.5:</strong> If touch input is interrupted mid-drag, control settles on the last confirmed haptic step; no unintended max/min jumps.</li>
+                                </ul>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded">US-02 · P0</span>
+                                    <span class="text-xs font-semibold text-slate-500">One-Touch MAX Defrost</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-900 mb-3">
+                                    As a driver in sudden fogging/rain conditions, I want a single, persistent one-touch MAX defrost action, so that visibility is restored immediately without navigating menus.
+                                </p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li><strong>AC-2.1:</strong> Dedicated physical or persistent on-screen control available in all menu states and startup within cold-boot time limit.</li>
+                                    <li><strong>AC-2.2:</strong> One interaction activates front/rear defrost, max airflow, and appropriate temperature/AC state.</li>
+                                    <li><strong>AC-2.3:</strong> State is clearly indicated via icon, haptic/tactile acknowledgement, and persistent status.</li>
+                                    <li><strong>AC-2.4:</strong> User can exit MAX defrost with a single tap/press without cancelling other safety alerts.</li>
+                                </ul>
+                            </div>
+
+                            <div class="border border-slate-200 rounded-xl p-5 bg-slate-50">
+                                <div class="flex flex-wrap items-center gap-2 mb-2">
+                                    <span class="text-xs font-bold uppercase tracking-wide bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded">US-03 · P0</span>
+                                    <span class="text-xs font-semibold text-slate-500">Dual-Zone Synchronisation &amp; Passenger Isolation</span>
+                                </div>
+                                <p class="text-sm font-medium text-slate-900 mb-3">
+                                    As a driver or front passenger, I want to control my zone independently or sync zones deliberately, so that one person's adjustment does not unintentionally override the other.
+                                </p>
+                                <ul class="text-xs text-slate-600 space-y-1.5 list-disc list-inside">
+                                    <li><strong>AC-3.1:</strong> Sync is off by default or clearly indicated; syncing links zones with visible state.</li>
+                                    <li><strong>AC-3.2:</strong> Rear/passenger lock does not disable safety-critical defrost controls.</li>
+                                    <li><strong>AC-3.3:</strong> On system restart/resume, last confirmed zone states restore within defined boot window.</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <h4 class="text-lg font-bold text-slate-900 mb-2">4. Edge Cases, Failure Modes &amp; Guardrails</h4>
+                        <div class="overflow-x-auto border border-slate-200 rounded-xl">
+                            <table class="w-full text-left text-sm border-collapse case-table">
+                                <thead class="bg-slate-50 border-b border-slate-200">
+                                    <tr>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Scenario</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Risk</th>
+                                        <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Requirement / Mitigation</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="divide-y divide-slate-100 text-slate-600">
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Infotainment reboot / glitch</td>
+                                        <td class="py-3 px-4">Loss of climate control while driving; fogging risk</td>
+                                        <td class="py-3 px-4">Hardware/steering-wheel/voice fallback or persistent low-level climate fallback state; boot restoration within validated window.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Glare / low sunlight</td>
+                                        <td class="py-3 px-4">Temperature state illegible</td>
+                                        <td class="py-3 px-4">Contrast validation; persistent high-contrast status and haptic confirmation.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Gloved operation / vibration</td>
+                                        <td class="py-3 px-4">Missed taps or unintended drag</td>
+                                        <td class="py-3 px-4">Larger hit targets, step-based haptic thresholds, dead-zone/release confirmation logic.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">Rapid multi-touch / passenger overlap</td>
+                                        <td class="py-3 px-4">Conflicting zone commands</td>
+                                        <td class="py-3 px-4">Zone-scoped input ownership; visual and haptic acknowledgement per zone.</td>
+                                    </tr>
+                                    <tr>
+                                        <td class="py-3 px-4 font-medium text-slate-900">CAN/signal latency or sensor fault</td>
+                                        <td class="py-3 px-4">UI shows state that HVAC did not apply</td>
+                                        <td class="py-3 px-4">Command vs actual state reconciliation; retry/timeout feedback; fault state messaging.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <div class="grid md:grid-cols-2 gap-5">
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Primary Success Metrics</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li>• <strong>Task success rate:</strong> ≥ target threshold across primary climate tasks in validation studies.</li>
+                                <li>• <strong>Off-road glance / interaction demand:</strong> Reduction vs full-touch baseline, maintained within safety/human-factors guardrails.</li>
+                                <li>• <strong>Haptic/tactile discrimination:</strong> User can identify step change without looking where applicable.</li>
+                                <li>• <strong>Requirements clarity / rework:</strong> design-to-development iteration time per requirements package, compared with a baseline measured before the PRD change.</li>
+                            </ul>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-xl p-5">
+                            <h4 class="text-sm font-bold text-slate-900 uppercase tracking-wide mb-3">Guardrails &amp; Dependencies</h4>
+                            <ul class="text-sm text-slate-600 space-y-2">
+                                <li>• Must not degrade safety warning priority or block defrost fallback.</li>
+                                <li>• Must pass human-factors review for both vehicle programmes.</li>
+                                <li>• Hardware haptic actuator selection must stay within cost envelope.</li>
+                                <li>• Shared component reuse must not delay the earlier programme's validation window.</li>
+                                <li>• Open question: trim-level variation in actuator feedback and glove performance.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="prioritisation" class="py-20 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Artifact 02 · Backlog Prioritisation</p>
+                    <h2 class="text-3xl font-bold text-slate-900 section-title">10+ HMI Features Across 2 Vehicle Programmes</h2>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white self-start sm:self-auto">Safety-gated RICE</span>
+            </div>
+
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">
+                Prioritisation used a two-stage process: (1) a mandatory <strong>Safety &amp; Human-Factors Gate</strong>, then (2) normalized RICE-style scoring with explicit <strong>programme dependency</strong> weighting. Features that failed the gate could not outrank validated work simply because they were cheap.
+            </p>
+
+            <div class="flex flex-wrap gap-3 mb-6 text-xs">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-semibold">Ship · MVP / Launch</span>
+                <span class="px-2.5 py-1 rounded-full bg-blue-100 text-blue-800 font-semibold">Iterate / Validate</span>
+                <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 font-semibold">Defer · Programme 2 / Post-launch</span>
+                <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-800 font-semibold">Cut / Reject</span>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl shadow-sm">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th scope="col" class="py-4 px-4 font-semibold">ID</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">HMI Feature</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Prog.</th>
+                            <th scope="col" class="py-4 px-4 font-semibold text-center">Safety Gate</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">R</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">I</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">C</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">E</th>
+                            <th scope="col" class="py-4 px-3 font-semibold text-center">RICE</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Decision</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Trade-off / Rationale</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr class="bg-emerald-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-01</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Hybrid haptic temperature control (dual-zone)</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">9</td>
+                            <td class="py-3 px-3 text-center">5</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">45.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Ship MVP</span></td>
+                            <td class="py-3 px-4">Core surface; shared dependency across both programmes; direct human-factors validation priority.</td>
+                        </tr>
+                        <tr class="bg-emerald-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-02</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">One-touch MAX front/rear defrost</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">8</td>
+                            <td class="py-3 px-3 text-center">5</td>
+                            <td class="py-3 px-3 text-center">5</td>
+                            <td class="py-3 px-3 text-center">2</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">100.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Ship MVP</span></td>
+                            <td class="py-3 px-4">Safety-adjacent visibility recovery; low effort, high confidence, mandatory fallback availability.</td>
+                        </tr>
+                        <tr class="bg-emerald-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-03</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Glove-optimised hit targets &amp; step haptics</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">8</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">2</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">64.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Ship MVP</span></td>
+                            <td class="py-3 px-4">Directly addresses tactile degradation on glass; required before freezing touch layout.</td>
+                        </tr>
+                        <tr class="bg-blue-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-04</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Persistent climate dock / status bar</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">9</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">48.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-800">Iterate</span></td>
+                            <td class="py-3 px-4">High reach and usability impact; glare/legibility states need validation before final layout lock.</td>
+                        </tr>
+                        <tr class="bg-emerald-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-05</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Fan speed hybrid control + physical/steering fallback</td>
+                            <td class="py-3 px-4">P1</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">8</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">42.7</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-emerald-100 text-emerald-800">Ship MVP</span></td>
+                            <td class="py-3 px-4">High-frequency adjustment; fallback path preserves usability if center display fault occurs.</td>
+                        </tr>
+                        <tr class="bg-blue-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-06</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Auto-recirculation &amp; air-quality logic UI feedback</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">7</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">21.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-800">Iterate</span></td>
+                            <td class="py-3 px-4">Moderate user impact; must clearly explain automatic intervention to avoid user confusion/fighting controls.</td>
+                        </tr>
+                        <tr class="bg-amber-50/50">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-07</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Rear-zone lock &amp; child-safety climate PIN</td>
+                            <td class="py-3 px-4">P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">6</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">18.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900">Defer</span></td>
+                            <td class="py-3 px-4">Primarily Programme 2 trim/use-case; avoid increasing P1 validation surface before launch freeze.</td>
+                        </tr>
+                        <tr class="bg-blue-50/40">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-08</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Voice climate preset confirmation UI</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">7</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">15.8</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-blue-100 text-blue-800">Iterate</span></td>
+                            <td class="py-3 px-4">Complementary fallback; depends on voice stack latency and disambiguation edge cases.</td>
+                        </tr>
+                        <tr class="bg-amber-50/50">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-09</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Seat/steering heater auto-trigger rules &amp; custom profiles</td>
+                            <td class="py-3 px-4">P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-emerald-700 font-bold">PASS</span></td>
+                            <td class="py-3 px-3 text-center">6</td>
+                            <td class="py-3 px-3 text-center">2</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-900">9.0</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900">Defer</span></td>
+                            <td class="py-3 px-4">Low reach vs core climate; adds personalization/state-logic complexity without addressing primary distraction risk.</td>
+                        </tr>
+                        <tr class="bg-rose-50/50">
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-10</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Full-glass secondary climate sub-menu for airflow animations</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-rose-700 font-bold">FAIL / HOLD</span></td>
+                            <td class="py-3 px-3 text-center">7</td>
+                            <td class="py-3 px-3 text-center">2</td>
+                            <td class="py-3 px-3 text-center">2</td>
+                            <td class="py-3 px-3 text-center">4</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-400">-</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-rose-100 text-rose-800">Cut</span></td>
+                            <td class="py-3 px-4">Increases visual complexity and menu depth on a safety-adjacent surface; failed human-factors pre-check for distraction risk.</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-mono text-xs text-slate-500">HMI-11</td>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Predictive AI thermal comfort profiles</td>
+                            <td class="py-3 px-4">P1 + P2</td>
+                            <td class="py-3 px-4 text-center"><span class="text-slate-600 font-bold">N/A</span></td>
+                            <td class="py-3 px-3 text-center">8</td>
+                            <td class="py-3 px-3 text-center">3</td>
+                            <td class="py-3 px-3 text-center">2</td>
+                            <td class="py-3 px-3 text-center">5</td>
+                            <td class="py-3 px-3 text-center font-bold text-slate-400">-</td>
+                            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-xs font-semibold bg-amber-100 text-amber-900">Defer</span></td>
+                            <td class="py-3 px-4">High effort and low validation confidence inside programme window; not required to solve baseline interaction risk.</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <p class="font-semibold text-slate-900 mb-1">RICE normalization</p>
+                    <p class="text-slate-600 text-xs">R = Reach (1 to 10), I = User Impact (1 to 5), C = Confidence (1 to 5), E = Engineering + cross-team effort (1 to 5). Safety gate applied before scoring.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <p class="font-semibold text-slate-900 mb-1">Strategic override example</p>
+                    <p class="text-slate-600 text-xs">HMI-04 scored 48.0 but moved to Iterate because glare/legibility validation had to complete before layout lock; prevented late rework.</p>
+                </div>
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-4">
+                    <p class="font-semibold text-slate-900 mb-1">What "not to build" looked like</p>
+                    <p class="text-slate-600 text-xs">HMI-10 cut at gate; HMI-07/09 deferred to avoid expanding P1 validation surface and delaying the earlier programme.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="usability" class="py-20 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-8 gap-4">
+                <div>
+                    <p class="text-sm font-semibold uppercase tracking-wide text-indigo-600 mb-2">Artifact 03 · Research Synthesis</p>
+                    <h2 class="text-3xl font-bold text-slate-900 section-title">5+ Usability &amp; Validation Studies Summary</h2>
+                </div>
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-slate-900 text-white self-start sm:self-auto">Mixed-method · Human Factors</span>
+            </div>
+
+            <p class="text-lg text-slate-600 mb-8 max-w-3xl">
+                I designed and coordinated 5 iterative usability/validation studies across concept, prototype, and pre-launch validation stages. The studies combined task observation, tactile/glove testing, NASA-TLX cognitive workload, usability scoring, and human-factors glance/demand assessment.
+            </p>
+
+            <div class="overflow-x-auto bg-white border border-slate-200 rounded-xl shadow-sm mb-8">
+                <table class="w-full text-left text-sm border-collapse case-table">
+                    <thead class="bg-slate-900 text-white">
+                        <tr>
+                            <th scope="col" class="py-4 px-4 font-semibold">Study</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Stage</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Method &amp; Participants</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Core Measures</th>
+                            <th scope="col" class="py-4 px-4 font-semibold">Primary Question</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-200 text-slate-600">
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Study 1</td>
+                            <td class="py-3 px-4">Concept Exploration</td>
+                            <td class="py-3 px-4">Static mock-up &amp; comparative walkthrough · 12 participants</td>
+                            <td class="py-3 px-4">Task success, preference, perceived confidence, SUS</td>
+                            <td class="py-3 px-4">How do users reason about dials vs touch vs hybrid for primary climate tasks?</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Study 2</td>
+                            <td class="py-3 px-4">Prototype Validation</td>
+                            <td class="py-3 px-4">Interactive high-fidelity simulator · 14 participants</td>
+                            <td class="py-3 px-4">Task completion time, interaction steps, NASA-TLX, error rate</td>
+                            <td class="py-3 px-4">Does hybrid haptic-touch reduce demand vs full glass during secondary tasks?</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Study 3</td>
+                            <td class="py-3 px-4">Tactile &amp; Glove Validation</td>
+                            <td class="py-3 px-4">Instrumented rig with haptic actuators · 10 participants (gloved &amp; ungloved)</td>
+                            <td class="py-3 px-4">Haptic step discrimination accuracy, target miss rate, adjustment time</td>
+                            <td class="py-3 px-4">Can users reliably adjust temperature/fan with gloves and without looking?</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Study 4</td>
+                            <td class="py-3 px-4">Edge-Case &amp; Failure Recovery</td>
+                            <td class="py-3 px-4">Task-based stress scenarios · 10 participants</td>
+                            <td class="py-3 px-4">Defrost recovery time, error recovery, reboot/fault-state comprehension</td>
+                            <td class="py-3 px-4">Are MAX defrost, zone sync, glare, and fault states recoverable under pressure?</td>
+                        </tr>
+                        <tr>
+                            <td class="py-3 px-4 font-semibold text-slate-900">Study 5</td>
+                            <td class="py-3 px-4">Cross-Programme Pre-Launch Validation</td>
+                            <td class="py-3 px-4">Design review + human-factors sign-off evidence pack · 14 participants across trim variants</td>
+                            <td class="py-3 px-4">Guardrail compliance, task success vs baseline, rework issues logged</td>
+                            <td class="py-3 px-4">Does the final hybrid spec hold across both vehicle programmes and trim differences?</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="bg-white border border-slate-200 rounded-xl p-7 mb-8">
+                <h3 class="text-xl font-bold text-slate-900 mb-4">Key Findings → PRD / Design Decisions</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left text-sm border-collapse case-table">
+                        <thead class="bg-slate-50 border-b border-slate-200">
+                            <tr>
+                                <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Finding (Normalized)</th>
+                                <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Evidence</th>
+                                <th scope="col" class="py-3 px-4 font-semibold text-slate-900">Requirement / Decision Impact</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-100 text-slate-600">
+                            <tr>
+                                <td class="py-3 px-4 font-medium text-slate-900">Full touchscreen increased interaction demand vs hybrid</td>
+                                <td class="py-3 px-4">Higher NASA-TLX score and more visual back-and-forth during secondary climate adjustments in Study 2</td>
+                                <td class="py-3 px-4">Rejected full-glass-only approach; preserved tactile/haptic confirmation and persistent status in PRD.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium text-slate-900">Gloved users missed small targets and overshot sliders</td>
+                                <td class="py-3 px-4">Study 3 showed higher target miss rate and unintended drag on unoptimized touch targets</td>
+                                <td class="py-3 px-4">Added glove-optimized hit-target AC, step-based haptic thresholds, and release/settle logic to US-01.</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium text-slate-900">Users wanted immediate visibility recovery without menu hunting</td>
+                                <td class="py-3 px-4">Study 4: menu-depth version of defrost failed completion-time expectations under stress</td>
+                                <td class="py-3 px-4">Elevated One-Touch MAX Defrost to P0 with persistent control and cold-boot availability (US-02).</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium text-slate-900">Zone sync caused unintended passenger overrides</td>
+                                <td class="py-3 px-4">Study 4 error patterns: users did not realise zones were linked</td>
+                                <td class="py-3 px-4">Required explicit sync state indicator and independent zone input ownership (US-03).</td>
+                            </tr>
+                            <tr>
+                                <td class="py-3 px-4 font-medium text-slate-900">Requirements ambiguity caused repeated design/engineering clarification loops</td>
+                                <td class="py-3 px-4">Pre-PRD baseline review cycles showed recurring questions on state restoration, fallback, and haptic thresholds</td>
+                                <td class="py-3 px-4">Added explicit acceptance criteria, edge-case table, and single cross-team review checklist, aimed at the recurring clarification loops.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-900 text-white rounded-xl p-6">
+                    <p class="text-3xl font-extrabold mb-1">5+</p>
+                    <p class="text-sm text-slate-300">Usability &amp; validation studies run across concept → pre-launch</p>
+                </div>
+                <div class="bg-slate-900 text-white rounded-xl p-6">
+                    <p class="text-3xl font-extrabold mb-1">10+</p>
+                    <p class="text-sm text-slate-300">HMI features prioritised across two vehicle programmes</p>
+                </div>
+                <div class="bg-slate-900 text-white rounded-xl p-6">
+                    <p class="text-3xl font-extrabold mb-1">3 input paths</p>
+                    <p class="text-sm text-slate-300">Haptic touch, with voice and steering-wheel controls retained as fallbacks</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reflection" class="py-20 px-6 bg-white border-y border-slate-200">
+        <div class="max-w-5xl mx-auto">
+            <h2 class="text-3xl font-bold text-slate-900 mb-4 section-title">Reflection</h2>
+            <p class="text-lg text-slate-600 mb-10 max-w-3xl">
+                The decision mattered less as a "design preference" and more as a constraint-optimisation problem that had to survive human factors, engineering, and two programme timelines.
+            </p>
+
+            <div class="max-w-3xl">
+                <div class="bg-slate-50 border border-slate-200 rounded-xl p-7">
+                    <h3 class="text-lg font-bold text-slate-900 mb-3">What I would do differently</h3>
+                    <ul class="text-sm text-slate-600 space-y-3">
+                        <li>• Pull human-factors and glove/tactile testing even earlier into concept narrowing, before visual design converges.</li>
+                        <li>• Keep a sharper, lightweight decision log of rejected options so trade-offs remain easy to explain across programme reviews.</li>
+                        <li>• Define failure-state and fallback requirements in the first PRD version, not as a second-pass addition.</li>
+                        <li>• Where privacy/safety allow, instrument baseline interaction timing earlier to pair qualitative validation with quantitative evidence.</li>
+                    </ul>
+                </div>
+                
+            </div>
+        </div>
+    </section>
+
+    <section class="py-16 px-6 bg-slate-50">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-6 bg-slate-900 text-white rounded-2xl p-8">
+            <div>
+                <p class="text-xs font-semibold uppercase tracking-wide text-indigo-300 mb-1">Interview deep-dive</p>
+                <h2 class="text-2xl font-bold mb-2">Want to walk through the PRD, prioritisation logic, and validation findings?</h2>
+                <p class="text-slate-300 text-sm max-w-2xl">I can share sanitized artifacts and discuss the trade-offs in detail where confidentiality permits.</p>
+            </div>
+            <div class="flex flex-wrap gap-3 shrink-0">
+                <a href="index.html#work" class="border border-slate-600 text-slate-200 px-5 py-3 rounded-lg font-medium hover:bg-slate-800 transition">Back to projects</a>
+                <a href="index.html#contact" class="bg-white text-slate-900 px-5 py-3 rounded-lg font-medium hover:bg-slate-200 transition">Contact me</a>
+            </div>
+        </div>
+    </section>
+
+    <footer id="contact" class="bg-slate-900 text-white py-16 px-6 border-t border-slate-800">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl font-bold mb-4">Let's Build Together</h2>
+            <p class="text-slate-400 mb-8 max-w-xl mx-auto">I'm always open to discussing product strategy, new opportunities, or collaborations in product management.</p>
+
+            <div class="flex flex-col md:flex-row justify-center items-center gap-6 mb-12">
+                <a href="tel:+919217934497" class="flex items-center text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                    +91-9217934497
+                </a>
+                <a href="mailto:khushalohlyan@gmail.com" class="flex items-center text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    khushalohlyan@gmail.com
+                </a>
+                <a href="https://www.linkedin.com/in/khushalohlyan/" target="_blank" rel="noopener noreferrer" class="flex items-center text-slate-300 hover:text-white transition">
+                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+                    LinkedIn
+                </a>
+            </div>
+
+            <p class="text-slate-500 text-sm">© 2026 Khushal Ohlyan. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
