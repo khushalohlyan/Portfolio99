@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khushal Ohlyan: Associate Product Manager</title>
+<meta name="description" content="Portfolio of Khushal Ohlyan, Associate Product Manager: HMI product work at Jaguar Land Rover and self-directed product cases on real Indian products, including Blinkit and Google Pay, built on public data.">
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    --bg: #f8fafc; --card: #fff; --ink: #0f172a; --text: #334155; --muted: #64748b; --line: #e2e8f0; --line-strong: #cbd5e1;
+    --accent: #4338ca; --accent-soft: #eef2ff; --ok-bg: #dcfce7; --ok: #166534; --self-bg: #e0e7ff; --self: #3730a3;
+    --radius: 16px; --max: 1000px; --shadow: 0 10px 30px -18px rgba(15, 23, 42, .35);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+  h1, h2, h3 { color: var(--ink); line-height: 1.18; margin: 0; letter-spacing: -.01em; }
+  p { margin: 0; }
+  .skip { position: absolute; left: -999px; top: 8px; background: var(--ink); color: #fff; padding: 8px 12px; border-radius: 8px; z-index: 20; }
+  .skip:focus { left: 8px; }
+
+  /* header */
+  header { position: fixed; inset: 0 0 auto; z-index: 10; background: rgba(255, 255, 255, .86); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .nav { max-width: var(--max); margin: 0 auto; padding: 12px 20px; display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .nav .name { font-weight: 700; color: var(--ink); text-decoration: none; font-size: 17px; letter-spacing: -.01em; }
+  .nav nav { display: flex; gap: 22px; font-size: 14px; font-weight: 500; }
+  .nav nav a { color: var(--text); text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+  .nav nav a:hover { color: var(--ink); border-bottom-color: var(--ink); }
+  .cta { display: inline-block; background: var(--ink); color: #fff; text-decoration: none; padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 600; transition: background .15s; }
+  .cta:hover { background: #1e293b; }
+  @media (max-width: 560px) { .nav nav { gap: 14px; font-size: 13px; } }
+
+  main { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+
+  /* hero */
+  .hero { padding: 132px 0 56px; display: grid; grid-template-columns: 1fr; gap: 36px; align-items: start; }
+  @media (min-width: 860px) { .hero { grid-template-columns: 1.5fr 1fr; padding-top: 148px; padding-bottom: 72px; } }
+  .eyebrow { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); margin: 0 0 12px; }
+  .hero h1 { font-size: clamp(30px, 5vw, 46px); font-weight: 800; margin-bottom: 18px; max-width: 620px; }
+  .lede { font-size: 18px; max-width: 580px; margin-bottom: 14px; color: var(--text); }
+  .sub { color: var(--muted); max-width: 560px; font-size: 15px; margin-bottom: 28px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn { display: inline-block; padding: 11px 18px; border-radius: 999px; font-weight: 600; font-size: 14px; text-decoration: none; transition: background .15s, transform .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.dark { background: var(--ink); color: #fff; } .btn.dark:hover { background: #1e293b; }
+  .btn.light { border: 1px solid var(--line-strong); color: var(--ink); background: #fff; } .btn.light:hover { background: #f1f5f9; }
+  .facts { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  .facts li { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 16px 14px; box-shadow: var(--shadow); }
+  .facts strong { display: block; font-size: 19px; color: var(--ink); line-height: 1.25; margin-bottom: 4px; letter-spacing: -.01em; }
+  .facts span { font-size: 13px; color: var(--muted); line-height: 1.45; display: block; }
+
+  /* sections */
+  section.block { padding: 56px 0; border-top: 1px solid var(--line); }
+  section.block > h2 { font-size: 26px; margin-bottom: 8px; }
+  section.block > h2::after { content: ''; display: block; width: 48px; height: 3px; background: var(--ink); margin-top: 10px; border-radius: 2px; }
+  .intro { color: var(--muted); font-size: 15px; margin: 14px 0 26px; max-width: 640px; }
+
+  /* work cards */
+  .work { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .work li { position: relative; background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px 24px 20px; display: flex; flex-direction: column; gap: 8px; transition: border-color .2s, box-shadow .2s, transform .2s; }
+  .work li:hover { border-color: var(--line-strong); box-shadow: var(--shadow); transform: translateY(-2px); }
+  .meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 12.5px; color: var(--muted); }
+  .badge { display: inline-block; font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+  .badge.shipped { background: var(--ok-bg); color: var(--ok); } .badge.self { background: var(--self-bg); color: var(--self); }
+  .work h3 { font-size: 19px; margin-top: 2px; }
+  .work h3 a { color: var(--ink); text-decoration: none; }
+  .work h3 a::after { content: ''; position: absolute; inset: 0; }
+  .work li:hover h3 a { color: var(--accent); }
+  .work p.desc { font-size: 14.5px; max-width: 760px; }
+  .tags { font-size: 12.5px; color: var(--muted); line-height: 1.6; }
+  .tags b { color: var(--text); font-weight: 600; margin-right: 4px; }
+  .more { font-size: 14px; font-weight: 600; margin-top: 2px; }
+  .note { font-size: 13px; color: var(--muted); margin-top: 22px; max-width: 720px; line-height: 1.6; }
+  .note strong { color: var(--text); }
+
+  /* numbers strip */
+  .numbers { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+  @media (min-width: 860px) { .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+  .numbers li { background: var(--ink); color: #cbd5e1; border-radius: var(--radius); padding: 18px 16px; display: flex; flex-direction: column; gap: 6px; min-height: 150px; }
+  .numbers .n { font-size: 30px; font-weight: 800; color: #fff; line-height: 1.1; letter-spacing: -.02em; }
+  .numbers .what { font-size: 13px; line-height: 1.45; }
+  .numbers a { color: #fff; font-size: 12.5px; font-weight: 600; margin-top: auto; text-decoration: none; border-bottom: 1px solid rgba(255, 255, 255, .35); align-self: flex-start; }
+  .numbers a:hover { border-bottom-color: #fff; }
+
+  /* about */
+  .about { display: grid; grid-template-columns: 1fr; gap: 16px; }
+  @media (min-width: 860px) { .about { grid-template-columns: 1fr 1fr; gap: 28px; } }
+  .about p { font-size: 15px; max-width: 620px; }
+  .kv { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 10px; font-size: 14px; }
+  .kv li { display: grid; grid-template-columns: 110px 1fr; gap: 10px; align-items: baseline; }
+  .kv b { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+  .kv span { color: var(--ink); }
+
+  footer { background: var(--ink); color: #fff; padding: 52px 20px 36px; margin-top: 16px; }
+  footer .inner { max-width: var(--max); margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; }
+  footer h2 { color: #fff; font-size: 24px; margin-bottom: 6px; }
+  footer p { color: #94a3b8; font-size: 14.5px; max-width: 520px; }
+  footer .links { display: flex; flex-wrap: wrap; gap: 10px; }
+  footer .links a { display: inline-block; color: #fff; text-decoration: none; font-size: 14px; font-weight: 600; padding: 10px 16px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, .28); transition: background .15s; }
+  footer .links a:hover { background: rgba(255, 255, 255, .1); }
+  footer .links a.solid { background: #fff; color: var(--ink); border-color: #fff; }
+  .copyright { max-width: var(--max); margin: 36px auto 0; color: #64748b; font-size: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+  @media print { header, .actions { display: none; } .hero { padding-top: 20px; } body { background: #fff; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#work">Skip to the work</a>
+<header>
+  <div class="nav">
+    <a class="name" href="#top">Khushal Ohlyan</a>
+    <nav aria-label="Primary"><a href="#work">Work</a><a href="#about">About</a><a href="#contact">Contact</a></nav>
+    <a class="cta" href="mailto:khushalohlyan@gmail.com">Email me</a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="h-h">
+    <div>
+      <p class="eyebrow">Associate Product Manager · Gurugram, India</p>
+      <h1 id="h-h">I write product decisions down so they can be tested.</h1>
+      <p class="lede">Most recently at Jaguar Land Rover, defining next-gen climate controls and prioritising 10+ HMI features across two vehicle programmes. Before that, UX research and design (MSc HCI, Birmingham).</p>
+      <p class="sub">Evidence first, options laid out before choosing, prioritisation written next to the score, and one metric per decision.</p>
+      <div class="actions">
+        <a class="btn dark" href="#work">See the work</a>
+        <a class="btn light" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <ul class="facts" aria-label="At a glance">
+      <li><strong>Feb 2025 – Nov 2026</strong><span>Associate Product Manager, Jaguar Land Rover</span></li>
+      <li><strong>10+ HMI features</strong><span>Backlog prioritisation across 2 vehicle programmes, under safety constraints</span></li>
+      <li><strong>5+ studies</strong><span>Usability and validation, from concept to pre-launch</span></li>
+      <li><strong>3 public-data cases</strong><span>Blinkit, Google Pay and Sarvam, each with its source</span></li>
+    </ul>
+  </section>
+
+  <section id="work" class="block" aria-labelledby="h-work">
+    <h2 id="h-work">Work</h2>
+    <p class="intro">Four pieces. Each is labelled by what it is, and the labels are not interchangeable. Every number on this page links to where it comes from.</p>
+    <ul class="work">
+      <li>
+        <p class="meta"><span class="badge self">Self-directed product case</span><span>Quick commerce · Jan 2027</span></p>
+        <h3><a href="blinkit-case-study.html">Blinkit: growth from more customers, not more orders per customer</a></h3>
+        <p class="desc">Five quarters of reported data show customers up 78% and orders per customer flat at about 3.6 a month. Frames the repeat-order gap, compares four options and sizes a test. Then an offline back-test of the basket rule on public transaction data, which failed its pre-set bar and is published with the result.</p>
+        <p class="tags"><b>Inside</b>reported data with derived figures labelled · RICE with stated assumptions · PRD with edge cases · minimum detectable effect · pre-registered experiment, negative result</p>
+        <p class="more">Read the case →</p>
+      </li>
+      <li>
+        <p class="meta"><span class="badge self">Self-directed product case</span><span>Payments · Jan 2027</span></p>
+        <h3><a href="gpay-case-study.html">GPay: how often payments get stuck, and what a fix must show</a></h3>
+        <p class="desc">Four weeks of real Google Pay App Store reviews from India, a 100-review hand-labelled set, and a classifier checked against it. Stuck payments are about 3% of reviews, not 18%, which rewrites the ship bar. Includes a PRD for a stuck-payment tracker.</p>
+        <p class="tags"><b>Inside</b>internal metrics vs public proxy · hand-labelled golden set · classifier validation · sample-size reality check · PRD with an auto-retry safety rule</p>
+        <p class="more">Read the case →</p>
+      </li>
+      <li>
+        <p class="meta"><span class="badge shipped">PM work at JLR</span><span>Automotive HMI · Feb 2025 – Nov 2026</span></p>
+        <h3><a href="jlr-hmi-case-study.html">JLR: climate controls from dials to a haptic-touch surface</a></h3>
+        <p class="desc">Moving climate controls to glass without increasing glance time. PRDs, backlog prioritisation across 10+ HMI features and two programmes, and 5+ validation studies.</p>
+        <p class="tags"><b>Inside</b>product definition inside safety and human-factors constraints · safety-gated RICE · edge cases and failure states · requirements clarity work</p>
+        <p class="more">Read the case →</p>
+      </li>
+      <li>
+        <p class="meta"><span class="badge self">Self-directed AI case</span><span>Voice AI · 2026</span></p>
+        <h3><a href="sarvam-samvaad-case-study.html">Sarvam Samvaad: funnel audit and eval-first PRD</a></h3>
+        <p class="desc">Where Indian-language voice-agent calls fail to resolve, and the PRD to lift verified resolution. Built on public documentation; funnel numbers are illustrative and labelled.</p>
+        <p class="tags"><b>Inside</b>SQL cohort queries · confidence-gated clarification · retrieval fallback · 30-row golden set · six ship bars · gated rollout</p>
+        <p class="more">Read the case →</p>
+      </li>
+    </ul>
+    <p class="note"><strong>On the labels.</strong> “PM work at JLR” is my employment work at Jaguar Land Rover, shown as public-safe reconstructions; it reached pre-launch validation, not production launch. “Self-directed” means not shipped and not my employer's work. In the Blinkit and GPay cases every figure traces to a public source or is marked as mine; in the Sarvam case, illustrative figures are marked where they appear.</p>
+  </section>
+
+  <section id="numbers" class="block" aria-labelledby="h-num">
+    <h2 id="h-num">Numbers on this page, and where they come from</h2>
+    <p class="intro">Each figure is a headline from one case. The case shows the source, the arithmetic and the limits.</p>
+    <ul class="numbers">
+      <li><span class="n">3.6</span><span class="what">orders a month per Blinkit customer, flat over five reported quarters while customers grew 78%</span><a href="blinkit-case-study.html#evidence">Blinkit case</a></li>
+      <li><span class="n">24% vs 50%</span><span class="what">restock-basket precision against the bar fixed before the test. The idea failed</span><a href="blinkit-case-study.html#experiment-run">The experiment</a></li>
+      <li><span class="n">8 of 254</span><span class="what">Google Pay reviews describing a stuck payment in four weeks: about 3%, not the 18% in the brief</span><a href="gpay-case-study.html#finding">GPay case</a></li>
+      <li><span class="n">100</span><span class="what">reviews hand-labelled first, so the classifier was checked against labels it did not come from</span><a href="gpay-case-study.html#golden">The golden set</a></li>
+    </ul>
+  </section>
+
+  <section id="about" class="block" aria-labelledby="h-about">
+    <h2 id="h-about">About</h2>
+    <div class="about" style="margin-top:16px">
+      <div>
+        <p>I came to product from research and design. I was a product designer at Square Yards and Primeval Technologies, a design intern at GoDiverse, and a part-time research assistant at the University of Birmingham, where I ran 25+ usability sessions with 100+ participants.</p>
+        <p style="margin-top:10px">What that background gives me as a PM: comfort with ambiguous user problems early, and acceptance criteria that a tester can pass or fail. In the self-directed cases I design tests, have run one offline back-test on public data and built a review classifier checked against hand labels. I have not yet run a live A/B test on shipped work.</p>
+      </div>
+      <ul class="kv" aria-label="Details">
+        <li><b>Looking for</b><span>Associate Product Manager and Product Manager roles in India</span></li>
+        <li><b>Education</b><span>MSc Human-Computer Interaction, University of Birmingham · Bachelor of Architecture, SUPVA Rohtak</span></li>
+        <li><b>Tools</b><span>SQL, Excel, Power BI, Jira, Amplitude, Figma</span></li>
+        <li><b>Updated</b><span>2 January 2027</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="inner">
+    <div>
+      <h2>Contact</h2>
+      <p>Open to Associate Product Manager and Product Manager roles, and to questions about any case on this page. If a number here looks wrong, tell me.</p>
+    </div>
+    <div class="links">
+      <a class="solid" href="mailto:khushalohlyan@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/khushalohlyan/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="tel:+919217934497">+91 92179 34497</a>
+    </div>
+  </div>
+  <p class="copyright"><span>© 2027 Khushal Ohlyan</span><span>Self-contained page. No tracking, no external scripts.</span></p>
+</footer>
+</body>
+</html>
